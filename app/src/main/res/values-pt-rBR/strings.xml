@@ -4,7 +4,6 @@
     <string name="common_cancel">Cancelar</string>
     <string name="common_ok">OK</string>
     <string name="common_next">Avançar</string>
-    <string name="common_edit">Editar</string>
     <string name="common_delete">Excluir</string>
     <string name="common_clear">Remover</string>
     <string name="common_close">Fechar</string>
@@ -69,7 +68,8 @@
     <string name="fast_edit_error_end_before_start">O fim deve ser depois do início.</string>
     <string name="fast_edit_error_future">Os horários do jejum não podem estar no futuro.</string>
     <string name="fast_edit_error_active_exists">Encerre o jejum atual antes de restaurar outro jejum ativo.</string>
-    <string name="fast_edit_delete">Excluir jejum</string>
+    <string name="fast_delete_title">Excluir jejum?</string>
+    <string name="fast_delete_text">Remover este jejum (%1$s). Não é possível desfazer.</string>
 
     <!-- Home -->
     <string name="home_today">Hoje</string>
@@ -100,6 +100,8 @@
 
     <!-- Weight -->
     <string name="weight_log">Registrar peso</string>
+    <string name="weight_delete_title">Excluir registro de peso?</string>
+    <string name="weight_delete_text">Remover o registro de %1$s (%2$s). Não é possível desfazer.</string>
     <string name="weight_edit_title">Editar peso</string>
     <string name="weight_label">Peso (%1$s)</string>
     <string name="weight_note_optional">Nota (opcional)</string>
@@ -169,7 +171,7 @@
     <string name="food_day_yesterday">Ontem</string>
     <string name="food_repeat">Registrar de novo</string>
     <string name="food_repeat_notice">Copiado de “%1$s”. Confira a quantidade e o horário antes de salvar.</string>
-    <string name="food_entry_actions">Mais ações</string>
+    <string name="common_more_actions">Mais ações</string>
     <string name="food_delete_title">Excluir registro?</string>
     <string name="food_delete_text">Remover “%1$s” do seu registro de refeições. Não é possível desfazer.</string>
     <string name="scan_hint">Aponte a câmera para o código de barras</string>
@@ -229,7 +231,8 @@
     <string name="workout_rest_minutes">Minutos de descanso</string>
     <string name="label_notes">Notas</string>
     <string name="workout_error_nonnegative">Os valores não podem ser negativos.</string>
-    <string name="workout_delete">Excluir treino</string>
+    <string name="workout_delete_title">Excluir treino?</string>
+    <string name="workout_delete_text">Remover este treino (%1$s). Não é possível desfazer.</string>
 
     <!-- Settings -->
     <string name="settings_title">Ajustes</string>

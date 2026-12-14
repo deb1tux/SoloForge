@@ -4,7 +4,6 @@
     <string name="common_cancel">取消</string>
     <string name="common_ok">确定</string>
     <string name="common_next">下一步</string>
-    <string name="common_edit">编辑</string>
     <string name="common_delete">删除</string>
     <string name="common_clear">清除</string>
     <string name="common_close">关闭</string>
@@ -69,7 +68,8 @@
     <string name="fast_edit_error_end_before_start">结束时间必须晚于开始时间。</string>
     <string name="fast_edit_error_future">断食时间不能是将来的时间。</string>
     <string name="fast_edit_error_active_exists">请先结束当前的断食，再恢复另一次进行中的断食。</string>
-    <string name="fast_edit_delete">删除断食</string>
+    <string name="fast_delete_title">删除断食？</string>
+    <string name="fast_delete_text">移除这次断食（%1$s）。此操作无法撤销。</string>
 
     <!-- Home -->
     <string name="home_today">今天</string>
@@ -98,6 +98,8 @@
 
     <!-- Weight -->
     <string name="weight_log">记录体重</string>
+    <string name="weight_delete_title">删除体重记录？</string>
+    <string name="weight_delete_text">移除%1$s的记录（%2$s）。此操作无法撤销。</string>
     <string name="weight_edit_title">编辑体重</string>
     <string name="weight_label">体重（%1$s）</string>
     <string name="weight_note_optional">备注（可选）</string>
@@ -167,7 +169,7 @@
     <string name="food_day_yesterday">昨天</string>
     <string name="food_repeat">再记一次</string>
     <string name="food_repeat_notice">已从“%1$s”复制。保存前请检查份量和时间。</string>
-    <string name="food_entry_actions">更多操作</string>
+    <string name="common_more_actions">更多操作</string>
     <string name="food_delete_title">删除记录？</string>
     <string name="food_delete_text">从饮食记录中移除“%1$s”。此操作无法撤销。</string>
     <string name="scan_hint">将相机对准条形码</string>
@@ -225,7 +227,8 @@
     <string name="workout_rest_minutes">休息分钟数</string>
     <string name="label_notes">备注</string>
     <string name="workout_error_nonnegative">数值不能为负数。</string>
-    <string name="workout_delete">删除训练</string>
+    <string name="workout_delete_title">删除训练？</string>
+    <string name="workout_delete_text">移除这次训练（%1$s）。此操作无法撤销。</string>
 
     <!-- Settings -->
     <string name="settings_title">设置</string>

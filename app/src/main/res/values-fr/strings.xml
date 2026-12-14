@@ -4,7 +4,6 @@
     <string name="common_cancel">Annuler</string>
     <string name="common_ok">OK</string>
     <string name="common_next">Suivant</string>
-    <string name="common_edit">Modifier</string>
     <string name="common_delete">Supprimer</string>
     <string name="common_clear">Retirer</string>
     <string name="common_close">Fermer</string>
@@ -69,7 +68,8 @@
     <string name="fast_edit_error_end_before_start">La fin doit être après le début.</string>
     <string name="fast_edit_error_future">Les heures de jeûne ne peuvent pas être dans le futur.</string>
     <string name="fast_edit_error_active_exists">Terminez le jeûne actuel avant de restaurer un autre jeûne actif.</string>
-    <string name="fast_edit_delete">Supprimer le jeûne</string>
+    <string name="fast_delete_title">Supprimer le jeûne ?</string>
+    <string name="fast_delete_text">Retirer ce jeûne (%1$s). Cette action est irréversible.</string>
 
     <!-- Home -->
     <string name="home_today">Aujourd\'hui</string>
@@ -100,6 +100,8 @@
 
     <!-- Weight -->
     <string name="weight_log">Saisir le poids</string>
+    <string name="weight_delete_title">Supprimer la pesée ?</string>
+    <string name="weight_delete_text">Retirer la pesée de %1$s (%2$s). Cette action est irréversible.</string>
     <string name="weight_edit_title">Modifier le poids</string>
     <string name="weight_label">Poids (%1$s)</string>
     <string name="weight_note_optional">Note (facultatif)</string>
@@ -169,7 +171,7 @@
     <string name="food_day_yesterday">Hier</string>
     <string name="food_repeat">Ajouter à nouveau</string>
     <string name="food_repeat_notice">Copié depuis « %1$s ». Vérifiez la quantité et l\'heure avant d\'enregistrer.</string>
-    <string name="food_entry_actions">Plus d\'actions</string>
+    <string name="common_more_actions">Plus d\'actions</string>
     <string name="food_delete_title">Supprimer l\'entrée ?</string>
     <string name="food_delete_text">Retirer « %1$s » de votre journal alimentaire. Cette action est irréversible.</string>
     <string name="scan_hint">Dirigez l’appareil photo vers le code-barres</string>
@@ -229,7 +231,8 @@
     <string name="workout_rest_minutes">Minutes de repos</string>
     <string name="label_notes">Notes</string>
     <string name="workout_error_nonnegative">Les valeurs ne peuvent pas être négatives.</string>
-    <string name="workout_delete">Supprimer la séance</string>
+    <string name="workout_delete_title">Supprimer la séance ?</string>
+    <string name="workout_delete_text">Retirer cette séance (%1$s). Cette action est irréversible.</string>
 
     <!-- Settings -->
     <string name="settings_title">Réglages</string>

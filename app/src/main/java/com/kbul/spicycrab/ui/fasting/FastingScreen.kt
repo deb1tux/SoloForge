@@ -1,6 +1,5 @@
 package com.kbul.spicycrab.ui.fasting
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kbul.spicycrab.data.db.entities.FastSession
 import com.kbul.spicycrab.domain.fasting.FastingMode
 import com.kbul.spicycrab.domain.fasting.nextFastingEvent
+import com.kbul.spicycrab.ui.common.EntryCard
 import com.kbul.spicycrab.ui.common.formatHms
 import java.time.Instant
 import java.time.LocalDate
@@ -153,7 +153,11 @@ fun FastingScreen(
                 modifier = Modifier.align(Alignment.Start),
             )
             state.history.take(20).forEach { session ->
-                FastHistoryRow(session, onClick = { viewModel.openEdit(session) })
+                FastHistoryRow(
+                    session,
+                    onClick = { viewModel.openEdit(session) },
+                    onDelete = { viewModel.deleteSession(session) },
+                )
             }
         }
     }
@@ -163,7 +167,6 @@ fun FastingScreen(
             session = session,
             activeSessionId = state.active?.id,
             onSave = viewModel::saveEdit,
-            onDelete = viewModel::deleteSession,
             onDismiss = viewModel::dismissEdit,
         )
     }
@@ -278,7 +281,7 @@ private fun WeekStrip(weekStart: LocalDate, fastedSeconds: List<Long>, today: Lo
 }
 
 @Composable
-private fun FastHistoryRow(session: FastSession, onClick: () -> Unit) {
+private fun FastHistoryRow(session: FastSession, onClick: () -> Unit, onDelete: () -> Unit) {
     val zone = ZoneId.systemDefault()
     val formatter = DateTimeFormatter.ofPattern("MMM d · HH:mm")
     val start = formatter.format(Instant.ofEpochMilli(session.startEpoch).atZone(zone))
@@ -286,7 +289,13 @@ private fun FastHistoryRow(session: FastSession, onClick: () -> Unit) {
     val statusLabel = stringResource(if (session.completed) R.string.fasting_completed else R.string.fasting_incomplete)
     val statusColor = if (session.completed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
 
-    ElevatedCard(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+    EntryCard(
+        onClick = onClick,
+        deleteTitle = stringResource(R.string.fast_delete_title),
+        deleteText = stringResource(R.string.fast_delete_text, start),
+        onDelete = onDelete,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
         Column(Modifier.padding(14.dp)) {
             Text(
                 "${FastingMode.label(session.modeName, session.targetSeconds)} · ${formatHms(durationSec)}",
