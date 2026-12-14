@@ -167,6 +167,9 @@
     <string name="food_scan_barcode_cd">Escanear un código de barras</string>
     <string name="food_day_today">Hoy</string>
     <string name="food_day_yesterday">Ayer</string>
+    <string name="food_search_hint">Buscar comida</string>
+    <string name="food_search_clear_cd">Borrar búsqueda</string>
+    <string name="food_search_no_results">Ninguna comida coincide con %1$s</string>
     <string name="scan_hint">Apunta la cámara al código de barras</string>
     <string name="barcode_found_notice">De Open Food Facts, por 100 g. Usa “Ajustar peso total” para indicar cuánto comiste.</string>
     <string name="barcode_not_found">El código %1$s no está en Open Food Facts. Introduce los valores de la etiqueta.</string>

@@ -42,6 +42,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -60,10 +68,13 @@ fun FoodScreen(viewModel: FoodViewModel = hiltViewModel()) {
     val manualPrefill by viewModel.manualPrefill.collectAsStateWithLifecycle()
     val lookingUp by viewModel.lookingUp.collectAsStateWithLifecycle()
     val analysisConfig by viewModel.analysisConfig.collectAsStateWithLifecycle()
+    val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
 
     when (val m = mode) {
         FoodUiMode.List -> FoodListContent(
             entries = entries,
+            searchQuery = searchQuery,
+            onSearchQueryChange = viewModel::onSearchQueryChange,
             presets = presets,
             aiEnabled = aiEnabled,
             barcodeEnabled = barcodeEnabled,
@@ -123,6 +134,8 @@ fun FoodScreen(viewModel: FoodViewModel = hiltViewModel()) {
 @Composable
 private fun FoodListContent(
     entries: List<FoodEntry>,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
     presets: List<MealPreset>,
     aiEnabled: Boolean,
     barcodeEnabled: Boolean,
@@ -194,12 +207,28 @@ private fun FoodListContent(
                 }
                 return@Column
             }
-            val days = remember(entries) { groupByDay(entries, ZoneId.systemDefault()) }
+            val days = remember(entries, searchQuery) {
+                groupByDay(filterFoodEntries(entries, searchQuery), ZoneId.systemDefault())
+            }
             LazyColumn(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 12.dp),
             ) {
+                item(key = "search") { FoodSearchField(searchQuery, onSearchQueryChange) }
+                if (days.isEmpty()) {
+                    item(key = "no-results") {
+                        Text(
+                            stringResource(
+                                R.string.food_search_no_results,
+                                stringResource(R.string.common_quoted, searchQuery.trim()),
+                            ),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(vertical = 16.dp),
+                        )
+                    }
+                }
                 days.forEach { day ->
                     stickyHeader(key = "day-${day.date}") { DayHeader(day.date) }
                     items(day.entries, key = { it.id }) { entry -> FoodRow(entry, onClick = { onRowClick(entry) }) }
@@ -207,6 +236,28 @@ private fun FoodListContent(
             }
         }
     }
+}
+
+@Composable
+private fun FoodSearchField(query: String, onQueryChange: (String) -> Unit) {
+    val focusManager = LocalFocusManager.current
+    OutlinedTextField(
+        value = query,
+        onValueChange = onQueryChange,
+        modifier = Modifier.fillMaxWidth(),
+        singleLine = true,
+        placeholder = { Text(stringResource(R.string.food_search_hint)) },
+        leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+        trailingIcon = {
+            if (query.isNotEmpty()) {
+                IconButton(onClick = { onQueryChange("") }) {
+                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.food_search_clear_cd))
+                }
+            }
+        },
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+    )
 }
 
 @Composable

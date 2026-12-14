@@ -167,6 +167,9 @@
     <string name="food_scan_barcode_cd">Barkod tara</string>
     <string name="food_day_today">Bugün</string>
     <string name="food_day_yesterday">Dün</string>
+    <string name="food_search_hint">Yiyecek ara</string>
+    <string name="food_search_clear_cd">Aramayı temizle</string>
+    <string name="food_search_no_results">%1$s ile eşleşen yiyecek yok</string>
     <string name="scan_hint">Kamerayı barkoda doğrultun</string>
     <string name="barcode_found_notice">Open Food Facts’ten, 100 g başına. Ne kadar yediğinizi “Toplam ağırlığı ayarla” ile girin.</string>
     <string name="barcode_not_found">%1$s barkodu Open Food Facts’te yok. Etiketteki değerleri girin.</string>

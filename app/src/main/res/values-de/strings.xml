@@ -167,6 +167,9 @@
     <string name="food_scan_barcode_cd">Barcode scannen</string>
     <string name="food_day_today">Heute</string>
     <string name="food_day_yesterday">Gestern</string>
+    <string name="food_search_hint">Essen suchen</string>
+    <string name="food_search_clear_cd">Suche löschen</string>
+    <string name="food_search_no_results">Kein Essen passt zu %1$s</string>
     <string name="scan_hint">Richte die Kamera auf den Barcode</string>
     <string name="barcode_found_notice">Von Open Food Facts, pro 100 g. Mit „Gesamtgewicht anpassen“ stellst du ein, wie viel du gegessen hast.</string>
     <string name="barcode_not_found">Barcode %1$s ist nicht in Open Food Facts. Gib die Werte vom Etikett ein.</string>
