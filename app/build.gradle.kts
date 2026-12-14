@@ -20,6 +20,8 @@ android {
 
     defaultConfig {
         applicationId = "com.kbul.spicycrab"
+        // personal/setup: eigene App-ID, damit diese Version neben der offiziellen App installiert werden kann
+        applicationIdSuffix = ".forge"
         minSdk = 26
         targetSdk = 36
         versionCode = 19

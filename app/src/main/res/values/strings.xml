@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Solo Forge</string>
+    <string name="app_name" translatable="false">Solo Forge+</string>
 
     <!-- Common -->
     <string name="common_save">Save</string>
