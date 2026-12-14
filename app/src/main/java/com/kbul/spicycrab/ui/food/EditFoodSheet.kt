@@ -19,7 +19,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,9 +43,7 @@ fun EditFoodSheet(
     state: EditingState,
     aiEnabled: Boolean,
     onSave: (FoodEntry) -> Unit,
-    onDelete: (FoodEntry) -> Unit,
     onReanalyze: (String) -> Unit,
-    onSaveAsPreset: (FoodEntry) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -122,17 +119,6 @@ fun EditFoodSheet(
                     modifier = Modifier.weight(1f).height(56.dp),
                 ) { Text(stringResource(R.string.common_save)) }
             }
-            var presetSaved by remember(draft.itemName) { mutableStateOf(false) }
-            OutlinedButton(
-                onClick = { onSaveAsPreset(draft); presetSaved = true },
-                enabled = draft.hasValidNutrition() && !presetSaved,
-                modifier = Modifier.fillMaxWidth().height(48.dp),
-            ) { Text(stringResource(if (presetSaved) R.string.preset_saved else R.string.preset_save)) }
-
-            TextButton(
-                onClick = { onDelete(entry) },
-                modifier = Modifier.fillMaxWidth(),
-            ) { Text(stringResource(R.string.food_delete_entry), color = MaterialTheme.colorScheme.error) }
         }
     }
 }

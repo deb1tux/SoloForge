@@ -3,6 +3,12 @@ package com.kbul.spicycrab.ui.food
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -57,22 +63,36 @@ fun QuickAddRow(
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PresetChip(preset: MealPreset, onLog: () -> Unit, onDelete: () -> Unit) {
+    var menuOpen by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
 
-    ElevatedCard(
-        Modifier.combinedClickable(onClick = onLog, onLongClick = { confirmDelete = true })
-    ) {
-        Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
-            Text(
-                preset.name,
-                style = MaterialTheme.typography.titleSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+    Box {
+        ElevatedCard(
+            Modifier.combinedClickable(
+                onClick = onLog,
+                onLongClick = { menuOpen = true },
+                onLongClickLabel = stringResource(R.string.food_entry_actions),
             )
-            Text(
-                stringResource(R.string.food_macros_line, energyInt(preset.kcal), preset.proteinG.toInt(), preset.carbsG.toInt(), preset.fatG.toInt(), energyUnit()),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+        ) {
+            Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+                Text(
+                    preset.name,
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    stringResource(R.string.food_macros_line, energyInt(preset.kcal), preset.proteinG.toInt(), preset.carbsG.toInt(), preset.fatG.toInt(), energyUnit()),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.common_delete), color = MaterialTheme.colorScheme.error) },
+                leadingIcon = { Icon(Icons.Outlined.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+                onClick = { menuOpen = false; confirmDelete = true },
             )
         }
     }

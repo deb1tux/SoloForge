@@ -271,6 +271,14 @@ class FoodViewModel @Inject constructor(
         viewModelScope.launch { repository.saveAsPreset(source, source.itemName) }
     }
 
+    fun repeatEntry(entry: FoodEntry) {
+        _manualPrefill.value = ManualPrefill(
+            repeatDraft(entry, System.currentTimeMillis()),
+            context.getString(R.string.food_repeat_notice, entry.itemName),
+        )
+        _manualOpen.value = true
+    }
+
     fun openManual() { _manualOpen.value = true }
     fun dismissManual() { _manualOpen.value = false; _manualPrefill.value = null }
     fun saveManual(draft: FoodEntry) {
@@ -333,6 +341,15 @@ class FoodViewModel @Inject constructor(
 }
 
 data class ManualPrefill(val draft: FoodEntry?, val notice: String)
+
+// The photo belongs to the original entry and is deleted with it, so the copy must not share it.
+internal fun repeatDraft(entry: FoodEntry, now: Long): FoodEntry = entry.copy(
+    id = 0,
+    timestampEpoch = now,
+    lastModifiedEpoch = 0L,
+    imagePath = null,
+    healthConnectId = null,
+)
 
 private fun OffProduct.toDraft() = FoodEntry(
     timestampEpoch = System.currentTimeMillis(),

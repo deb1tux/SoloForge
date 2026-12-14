@@ -1,6 +1,19 @@
 package com.kbul.spicycrab.ui.food
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.material.icons.outlined.BookmarkAdd
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.material.icons.outlined.Replay
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -75,6 +88,9 @@ fun FoodScreen(viewModel: FoodViewModel = hiltViewModel()) {
             onRowClick = viewModel::openEdit,
             onLogPreset = viewModel::logPreset,
             onDeletePreset = viewModel::deletePreset,
+            onRepeatEntry = viewModel::repeatEntry,
+            onSaveEntryAsPreset = viewModel::saveAsPreset,
+            onDeleteEntry = viewModel::deleteEntry,
         )
         FoodUiMode.Capture -> CaptureScreen(
             onCaptured = viewModel::onCaptured,
@@ -103,9 +119,7 @@ fun FoodScreen(viewModel: FoodViewModel = hiltViewModel()) {
             state = editingState,
             aiEnabled = aiEnabled,
             onSave = viewModel::saveEdit,
-            onDelete = viewModel::deleteEntry,
             onReanalyze = viewModel::reanalyzeEdit,
-            onSaveAsPreset = viewModel::saveAsPreset,
             onDismiss = viewModel::dismissEdit,
         )
     }
@@ -134,8 +148,15 @@ private fun FoodListContent(
     onRowClick: (FoodEntry) -> Unit,
     onLogPreset: (MealPreset) -> Unit,
     onDeletePreset: (MealPreset) -> Unit,
+    onRepeatEntry: (FoodEntry) -> Unit,
+    onSaveEntryAsPreset: (FoodEntry) -> Unit,
+    onDeleteEntry: (FoodEntry) -> Unit,
 ) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val presetSavedMessage = stringResource(R.string.preset_saved)
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
             androidx.compose.foundation.layout.Column(
                 horizontalAlignment = androidx.compose.ui.Alignment.End,
@@ -202,7 +223,18 @@ private fun FoodListContent(
             ) {
                 days.forEach { day ->
                     stickyHeader(key = "day-${day.date}") { DayHeader(day.date) }
-                    items(day.entries, key = { it.id }) { entry -> FoodRow(entry, onClick = { onRowClick(entry) }) }
+                    items(day.entries, key = { it.id }) { entry ->
+                        FoodRow(
+                            entry,
+                            onClick = { onRowClick(entry) },
+                            onRepeat = { onRepeatEntry(entry) },
+                            onSaveAsPreset = {
+                                onSaveEntryAsPreset(entry)
+                                scope.launch { snackbarHostState.showSnackbar(presetSavedMessage) }
+                            },
+                            onDelete = { onDeleteEntry(entry) },
+                        )
+                    }
                 }
             }
         }
@@ -232,27 +264,74 @@ private fun DayHeader(date: LocalDate) {
 }
 
 @Composable
-private fun FoodRow(entry: FoodEntry, onClick: () -> Unit) {
+private fun FoodRow(
+    entry: FoodEntry,
+    onClick: () -> Unit,
+    onRepeat: () -> Unit,
+    onSaveAsPreset: () -> Unit,
+    onDelete: () -> Unit,
+) {
     val zone = ZoneId.systemDefault()
     val formatter = DateTimeFormatter.ofPattern("HH:mm")
     val ts = formatter.format(Instant.ofEpochMilli(entry.timestampEpoch).atZone(zone))
+    var menuOpen by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
 
-    ElevatedCard(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
-        Column(Modifier.padding(14.dp)) {
-            Text(entry.itemName, style = MaterialTheme.typography.titleMedium)
-            Text(
-                stringResource(R.string.food_macros_line, energyInt(entry.kcal), entry.proteinG.toInt(), entry.carbsG.toInt(), entry.fatG.toInt(), energyUnit()),
-                style = MaterialTheme.typography.bodyMedium,
+    Box {
+        ElevatedCard(
+            Modifier.fillMaxWidth().combinedClickable(
+                onClick = onClick,
+                onLongClick = { menuOpen = true },
+                onLongClickLabel = stringResource(R.string.food_entry_actions),
             )
-            val edited = entry.lastModifiedEpoch > entry.timestampEpoch
-            Text(
-                if (edited) stringResource(R.string.common_edited, ts) else ts,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            if (entry.comment.isNotBlank()) {
-                Text(stringResource(R.string.common_quoted, entry.comment), style = MaterialTheme.typography.bodyMedium)
+        ) {
+            Column(Modifier.padding(14.dp)) {
+                Text(entry.itemName, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.food_macros_line, energyInt(entry.kcal), entry.proteinG.toInt(), entry.carbsG.toInt(), entry.fatG.toInt(), energyUnit()),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                val edited = entry.lastModifiedEpoch > entry.timestampEpoch
+                Text(
+                    if (edited) stringResource(R.string.common_edited, ts) else ts,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (entry.comment.isNotBlank()) {
+                    Text(stringResource(R.string.common_quoted, entry.comment), style = MaterialTheme.typography.bodyMedium)
+                }
             }
         }
+        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.food_repeat)) },
+                leadingIcon = { Icon(Icons.Outlined.Replay, contentDescription = null) },
+                onClick = { menuOpen = false; onRepeat() },
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.preset_save)) },
+                leadingIcon = { Icon(Icons.Outlined.BookmarkAdd, contentDescription = null) },
+                onClick = { menuOpen = false; onSaveAsPreset() },
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.common_delete), color = MaterialTheme.colorScheme.error) },
+                leadingIcon = { Icon(Icons.Outlined.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+                onClick = { menuOpen = false; confirmDelete = true },
+            )
+        }
+    }
+
+    if (confirmDelete) {
+        AlertDialog(
+            onDismissRequest = { confirmDelete = false },
+            title = { Text(stringResource(R.string.food_delete_title)) },
+            text = { Text(stringResource(R.string.food_delete_text, entry.itemName)) },
+            confirmButton = {
+                TextButton(onClick = { confirmDelete = false; onDelete() }) {
+                    Text(stringResource(R.string.common_delete), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.common_cancel)) } },
+        )
     }
 }

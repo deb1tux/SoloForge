@@ -120,7 +120,6 @@
     <string name="food_macros_line">%1$d %5$s · P%2$d / C%3$d / G%4$d</string>
     <string name="food_edit_title">Editar refeição</string>
     <string name="food_reanalyze_hint">Adicione um comentário descrevendo a refeição para reanalisar sem foto.</string>
-    <string name="food_delete_entry">Excluir registro</string>
     <string name="quick_add">Adição rápida</string>
     <string name="preset_save">Salvar como favorito</string>
     <string name="preset_saved">Salvo na adição rápida ✓</string>
@@ -168,6 +167,11 @@
     <string name="food_scan_barcode_cd">Ler um código de barras</string>
     <string name="food_day_today">Hoje</string>
     <string name="food_day_yesterday">Ontem</string>
+    <string name="food_repeat">Registrar de novo</string>
+    <string name="food_repeat_notice">Copiado de “%1$s”. Confira a quantidade e o horário antes de salvar.</string>
+    <string name="food_entry_actions">Mais ações</string>
+    <string name="food_delete_title">Excluir registro?</string>
+    <string name="food_delete_text">Remover “%1$s” do seu registro de refeições. Não é possível desfazer.</string>
     <string name="scan_hint">Aponte a câmera para o código de barras</string>
     <string name="barcode_found_notice">Do Open Food Facts, por 100 g. Use “Ajustar peso total” para informar quanto você comeu.</string>
     <string name="barcode_not_found">O código %1$s não está no Open Food Facts. Digite os valores do rótulo.</string>

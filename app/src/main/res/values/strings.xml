@@ -121,7 +121,6 @@
     <string name="food_macros_line">%1$d %5$s · P%2$d / C%3$d / F%4$d</string>
     <string name="food_edit_title">Edit meal</string>
     <string name="food_reanalyze_hint">Add a comment describing the meal to re-analyze without a photo.</string>
-    <string name="food_delete_entry">Delete entry</string>
     <string name="quick_add">Quick add</string>
     <string name="preset_save">Save as preset</string>
     <string name="preset_saved">Saved to quick add ✓</string>
@@ -169,6 +168,11 @@
     <string name="food_scan_barcode_cd">Scan a barcode</string>
     <string name="food_day_today">Today</string>
     <string name="food_day_yesterday">Yesterday</string>
+    <string name="food_repeat">Log again</string>
+    <string name="food_repeat_notice">Copied from “%1$s”. Check the amount and time before saving.</string>
+    <string name="food_entry_actions">More actions</string>
+    <string name="food_delete_title">Delete entry?</string>
+    <string name="food_delete_text">Remove “%1$s” from your food log. This can’t be undone.</string>
     <string name="scan_hint">Point the camera at the barcode</string>
     <string name="barcode_found_notice">From Open Food Facts, per 100 g. Use “Adjust total weight” to set how much you ate.</string>
     <string name="barcode_not_found">Barcode %1$s isn’t in Open Food Facts. Enter the values from the label.</string>

@@ -118,7 +118,6 @@
     <string name="food_macros_line">%1$d %5$s · 蛋白質 %2$d / 碳水 %3$d / 脂肪 %4$d</string>
     <string name="food_edit_title">編輯餐點</string>
     <string name="food_reanalyze_hint">新增描述這餐的備註，就能在沒有照片的情況下重新分析。</string>
-    <string name="food_delete_entry">刪除紀錄</string>
     <string name="quick_add">快速新增</string>
     <string name="preset_save">存為常用餐點</string>
     <string name="preset_saved">已儲存到快速新增 ✓</string>
@@ -166,6 +165,11 @@
     <string name="food_scan_barcode_cd">掃描條碼</string>
     <string name="food_day_today">今天</string>
     <string name="food_day_yesterday">昨天</string>
+    <string name="food_repeat">再記一次</string>
+    <string name="food_repeat_notice">已從「%1$s」複製。儲存前請檢查份量和時間。</string>
+    <string name="food_entry_actions">更多動作</string>
+    <string name="food_delete_title">刪除紀錄？</string>
+    <string name="food_delete_text">從飲食紀錄中移除「%1$s」。此操作無法復原。</string>
     <string name="scan_hint">將相機對準條碼</string>
     <string name="barcode_found_notice">來自 Open Food Facts，每 100 公克。用「調整總重量」設定你吃了多少。</string>
     <string name="barcode_not_found">Open Food Facts 中沒有條碼 %1$s。請依包裝標示輸入數值。</string>

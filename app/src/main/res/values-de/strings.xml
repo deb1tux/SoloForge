@@ -119,7 +119,6 @@
     <string name="food_macros_line">%1$d %5$s · E%2$d / K%3$d / F%4$d</string>
     <string name="food_edit_title">Mahlzeit bearbeiten</string>
     <string name="food_reanalyze_hint">Füge einen Kommentar hinzu, der die Mahlzeit beschreibt, um ohne Foto neu zu analysieren.</string>
-    <string name="food_delete_entry">Eintrag löschen</string>
     <string name="quick_add">Schnell hinzufügen</string>
     <string name="preset_save">Als Vorlage speichern</string>
     <string name="preset_saved">Als Vorlage gespeichert ✓</string>
@@ -167,6 +166,11 @@
     <string name="food_scan_barcode_cd">Barcode scannen</string>
     <string name="food_day_today">Heute</string>
     <string name="food_day_yesterday">Gestern</string>
+    <string name="food_repeat">Nochmal eintragen</string>
+    <string name="food_repeat_notice">Übernommen von „%1$s“. Menge und Uhrzeit vor dem Speichern prüfen.</string>
+    <string name="food_entry_actions">Weitere Aktionen</string>
+    <string name="food_delete_title">Eintrag löschen?</string>
+    <string name="food_delete_text">„%1$s“ aus deinem Essensprotokoll entfernen. Das lässt sich nicht rückgängig machen.</string>
     <string name="scan_hint">Richte die Kamera auf den Barcode</string>
     <string name="barcode_found_notice">Von Open Food Facts, pro 100 g. Mit „Gesamtgewicht anpassen“ stellst du ein, wie viel du gegessen hast.</string>
     <string name="barcode_not_found">Barcode %1$s ist nicht in Open Food Facts. Gib die Werte vom Etikett ein.</string>
