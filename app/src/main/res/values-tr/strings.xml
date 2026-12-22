@@ -241,7 +241,7 @@
     <string name="settings_default_mode">Varsayılan oruç modu</string>
     <string name="settings_almost_there">“Az kaldı” motivasyonu</string>
     <string name="settings_eating_window_reminder">Yeme penceresi kapanış hatırlatıcısı</string>
-    <string name="settings_section_ai">YZ / API</string>
+    <string name="settings_section_ai">YZ analizi</string>
     <string name="settings_barcode_lookup">Barkod arama</string>
     <string name="settings_barcode_lookup_desc">Taranan barkodlar, etiket değerlerini almak için Open Food Facts’e (openfoodfacts.org) gönderilir. Yalnızca barkod numarası gönderilir. Yapay zekâ veya API anahtarı gerekmez; varsayılan olarak kapalı.</string>
     <string name="settings_ai_food_analysis">YZ ile yemek analizi</string>
@@ -252,7 +252,7 @@
     <string name="settings_api_key_label">OpenRouter API anahtarı</string>
     <string name="settings_replace">Değiştir</string>
     <string name="settings_section_goals">Günlük beslenme hedefleri</string>
-    <string name="settings_section_data">Veriler</string>
+    <string name="settings_section_data">Veriler ve eşitleme</string>
     <string name="settings_export_folder_set">Otomatik yedek klasörü ayarlandı. SoloForge-backup.json her değişiklikte oraya yeniden yazılır.</string>
     <string name="settings_export_folder_none">Otomatik yedek klasörü seçilmedi. Cihaz dışı sürekli yedekleme için eşitlenen bir klasör (örn. Google Drive) seçin.</string>
     <string name="settings_auto_backup_last_success">Son otomatik yedekleme: %1$s</string>
@@ -285,6 +285,23 @@
     <string name="settings_health_manage">İzinleri yönet</string>
     <string name="settings_health_sync_now">Şimdi senkronize et</string>
     <string name="settings_health_last_sync">Son senkronizasyon: %1$s</string>
+    <string name="settings_section_nutrition">Beslenme</string>
+    <string name="settings_section_appearance">Görünüm</string>
+    <string name="settings_summary_no_reminders">Hatırlatıcı yok</string>
+    <string name="settings_summary_protein">%1$d g protein</string>
+    <string name="settings_summary_ai_off">Kapalı</string>
+    <string name="settings_summary_key_missing">API anahtarı yok</string>
+    <string name="settings_summary_weigh_in">Hatırlatıcı %1$s %2$s</string>
+    <string name="settings_summary_weigh_in_off">Tartılma hatırlatıcısı yok</string>
+    <string name="settings_summary_backup_on">Otomatik yedekleme açık</string>
+    <string name="settings_summary_backup_off">Otomatik yedekleme kapalı</string>
+    <string name="settings_summary_backup_failed">Otomatik yedekleme başarısız</string>
+    <string name="settings_summary_health_on">Health Connect açık</string>
+    <string name="settings_summary_health_off">Health Connect kapalı</string>
+    <plurals name="settings_summary_reminders">
+        <item quantity="one">%1$d hatırlatıcı</item>
+        <item quantity="other">%1$d hatırlatıcı</item>
+    </plurals>
     <string name="settings_section_about">Hakkında</string>
     <string name="settings_about_line1">Solo Forge, GPL-3.0 lisanslı özgür ve açık kaynaklı bir yazılımdır.</string>
     <string name="settings_about_line2">Sunucu yok. Hesap yok. Analitik yok. Yemek fotoğrafları yalnızca siz analiz başlattığınızda OpenRouter\'a gönderilir.</string>

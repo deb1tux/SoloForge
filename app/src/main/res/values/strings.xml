@@ -243,7 +243,7 @@
     <string name="settings_default_mode">Default fasting mode</string>
     <string name="settings_almost_there">“Almost there” encouragement</string>
     <string name="settings_eating_window_reminder">Eating-window-closing reminder</string>
-    <string name="settings_section_ai">AI / API</string>
+    <string name="settings_section_ai">AI analysis</string>
     <string name="settings_barcode_lookup">Barcode lookup</string>
     <string name="settings_barcode_lookup_desc">Scanned barcodes are sent to Open Food Facts (openfoodfacts.org) to fetch the label values. Only the barcode number is sent. Works without AI or an API key; off by default.</string>
     <string name="settings_ai_food_analysis">AI food analysis</string>
@@ -254,7 +254,7 @@
     <string name="settings_api_key_label">OpenRouter API key</string>
     <string name="settings_replace">Replace</string>
     <string name="settings_section_goals">Daily nutrition goals</string>
-    <string name="settings_section_data">Data</string>
+    <string name="settings_section_data">Data &amp; sync</string>
     <string name="settings_export_folder_set">Auto-backup folder set. SoloForge-backup.json is rewritten there on every change.</string>
     <string name="settings_export_folder_none">No auto-backup folder selected. Pick a synced folder (e.g. Google Drive) for continuous off-device backup.</string>
     <string name="settings_auto_backup_last_success">Last automatic backup: %1$s</string>
@@ -287,6 +287,23 @@
     <string name="settings_health_manage">Manage permissions</string>
     <string name="settings_health_sync_now">Sync now</string>
     <string name="settings_health_last_sync">Last sync: %1$s</string>
+    <string name="settings_section_nutrition">Nutrition</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_summary_no_reminders">No reminders</string>
+    <string name="settings_summary_protein">%1$d g protein</string>
+    <string name="settings_summary_ai_off">Off</string>
+    <string name="settings_summary_key_missing">No API key</string>
+    <string name="settings_summary_weigh_in">Reminder %1$s %2$s</string>
+    <string name="settings_summary_weigh_in_off">No weigh-in reminder</string>
+    <string name="settings_summary_backup_on">Auto-backup on</string>
+    <string name="settings_summary_backup_off">Auto-backup off</string>
+    <string name="settings_summary_backup_failed">Auto-backup failed</string>
+    <string name="settings_summary_health_on">Health Connect on</string>
+    <string name="settings_summary_health_off">Health Connect off</string>
+    <plurals name="settings_summary_reminders">
+        <item quantity="one">%1$d reminder</item>
+        <item quantity="other">%1$d reminders</item>
+    </plurals>
     <string name="settings_section_about">About</string>
     <string name="settings_about_line1">Solo Forge is free and open source software licensed under GPL-3.0.</string>
     <string name="settings_about_line2">No backend. No accounts. No analytics. Food images are sent only to OpenRouter when you start meal analysis.</string>

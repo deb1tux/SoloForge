@@ -241,7 +241,7 @@
     <string name="settings_default_mode">Modo de ayuno predeterminado</string>
     <string name="settings_almost_there">Ánimo «Ya casi»</string>
     <string name="settings_eating_window_reminder">Aviso de cierre de la ventana de alimentación</string>
-    <string name="settings_section_ai">IA / API</string>
+    <string name="settings_section_ai">Análisis con IA</string>
     <string name="settings_barcode_lookup">Búsqueda por código de barras</string>
     <string name="settings_barcode_lookup_desc">Los códigos escaneados se envían a Open Food Facts (openfoodfacts.org) para obtener los valores de la etiqueta. Solo se envía el número del código. Funciona sin IA ni clave de API; desactivado por defecto.</string>
     <string name="settings_ai_food_analysis">Análisis de comida con IA</string>
@@ -252,7 +252,7 @@
     <string name="settings_api_key_label">Clave de API de OpenRouter</string>
     <string name="settings_replace">Reemplazar</string>
     <string name="settings_section_goals">Objetivos nutricionales diarios</string>
-    <string name="settings_section_data">Datos</string>
+    <string name="settings_section_data">Datos y sincronización</string>
     <string name="settings_export_folder_set">Carpeta de copia automática configurada. SoloForge-backup.json se reescribe ahí con cada cambio.</string>
     <string name="settings_export_folder_none">No hay carpeta de copia automática. Elige una carpeta sincronizada (p. ej. Google Drive) para una copia continua fuera del dispositivo.</string>
     <string name="settings_auto_backup_last_success">Última copia automática: %1$s</string>
@@ -285,6 +285,24 @@
     <string name="settings_health_manage">Gestionar permisos</string>
     <string name="settings_health_sync_now">Sincronizar ahora</string>
     <string name="settings_health_last_sync">Última sincronización: %1$s</string>
+    <string name="settings_section_nutrition">Nutrición</string>
+    <string name="settings_section_appearance">Apariencia</string>
+    <string name="settings_summary_no_reminders">Sin recordatorios</string>
+    <string name="settings_summary_protein">%1$d g de proteínas</string>
+    <string name="settings_summary_ai_off">Desactivado</string>
+    <string name="settings_summary_key_missing">Sin clave de API</string>
+    <string name="settings_summary_weigh_in">Recordatorio %1$s %2$s</string>
+    <string name="settings_summary_weigh_in_off">Sin recordatorio de pesaje</string>
+    <string name="settings_summary_backup_on">Copia automática activada</string>
+    <string name="settings_summary_backup_off">Copia automática desactivada</string>
+    <string name="settings_summary_backup_failed">Error en la copia automática</string>
+    <string name="settings_summary_health_on">Health Connect activado</string>
+    <string name="settings_summary_health_off">Health Connect desactivado</string>
+    <plurals name="settings_summary_reminders">
+        <item quantity="one">%1$d recordatorio</item>
+        <item quantity="many">%1$d recordatorios</item>
+        <item quantity="other">%1$d recordatorios</item>
+    </plurals>
     <string name="settings_section_about">Acerca de</string>
     <string name="settings_about_line1">Solo Forge es software libre y de código abierto con licencia GPL-3.0.</string>
     <string name="settings_about_line2">Sin servidor. Sin cuentas. Sin análisis. Las fotos de comida solo se envían a OpenRouter cuando inicias un análisis.</string>

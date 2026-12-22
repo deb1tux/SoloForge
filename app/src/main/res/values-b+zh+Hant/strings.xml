@@ -239,7 +239,7 @@
     <string name="settings_default_mode">預設斷食模式</string>
     <string name="settings_almost_there">「快完成了」鼓勵提醒</string>
     <string name="settings_eating_window_reminder">進食時段即將結束提醒</string>
-    <string name="settings_section_ai">AI / API</string>
+    <string name="settings_section_ai">AI 分析</string>
     <string name="settings_barcode_lookup">條碼查詢</string>
     <string name="settings_barcode_lookup_desc">掃描的條碼會傳送到 Open Food Facts（openfoodfacts.org）以取得標示數值。只傳送條碼數字。不需 AI 或 API 金鑰；預設關閉。</string>
     <string name="settings_ai_food_analysis">AI 食物分析</string>
@@ -250,7 +250,7 @@
     <string name="settings_api_key_label">OpenRouter API 金鑰</string>
     <string name="settings_replace">更換</string>
     <string name="settings_section_goals">每日營養目標</string>
-    <string name="settings_section_data">資料</string>
+    <string name="settings_section_data">資料與同步</string>
     <string name="settings_export_folder_set">已設定自動備份資料夾。每次資料變更時都會重寫其中的 SoloForge-backup.json。</string>
     <string name="settings_export_folder_none">尚未選擇自動備份資料夾。選擇一個會同步的資料夾（例如 Google Drive），即可持續備份到裝置以外。</string>
     <string name="settings_auto_backup_last_success">上次自動備份：%1$s</string>
@@ -283,6 +283,22 @@
     <string name="settings_health_manage">管理權限</string>
     <string name="settings_health_sync_now">立即同步</string>
     <string name="settings_health_last_sync">上次同步：%1$s</string>
+    <string name="settings_section_nutrition">營養</string>
+    <string name="settings_section_appearance">外觀</string>
+    <string name="settings_summary_no_reminders">無提醒</string>
+    <string name="settings_summary_protein">蛋白質 %1$d 公克</string>
+    <string name="settings_summary_ai_off">已關閉</string>
+    <string name="settings_summary_key_missing">未設定 API 金鑰</string>
+    <string name="settings_summary_weigh_in">提醒：%1$s %2$s</string>
+    <string name="settings_summary_weigh_in_off">無量體重提醒</string>
+    <string name="settings_summary_backup_on">自動備份已開啟</string>
+    <string name="settings_summary_backup_off">自動備份已關閉</string>
+    <string name="settings_summary_backup_failed">自動備份失敗</string>
+    <string name="settings_summary_health_on">Health Connect 已開啟</string>
+    <string name="settings_summary_health_off">Health Connect 已關閉</string>
+    <plurals name="settings_summary_reminders">
+        <item quantity="other">%1$d 個提醒</item>
+    </plurals>
     <string name="settings_section_about">關於</string>
     <string name="settings_about_line1">Solo Forge 是以 GPL-3.0 授權發布的自由開放原始碼軟體。</string>
     <string name="settings_about_line2">沒有後端。沒有帳號。沒有數據分析。只有在你開始分析餐點時，食物圖片才會傳送到 OpenRouter。</string>
