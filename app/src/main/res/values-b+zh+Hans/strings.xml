@@ -226,7 +226,7 @@
     <string name="settings_default_mode">默认断食模式</string>
     <string name="settings_almost_there">“快要完成了”鼓励提醒</string>
     <string name="settings_eating_window_reminder">进食窗口即将关闭提醒</string>
-    <string name="settings_section_ai">AI / API</string>
+    <string name="settings_section_ai">AI 分析</string>
     <string name="settings_barcode_lookup">条形码查询</string>
     <string name="settings_barcode_lookup_desc">扫描的条形码会发送到 Open Food Facts（openfoodfacts.org）以获取标签数值。只发送条形码数字。无需 AI 或 API 密钥；默认关闭。</string>
     <string name="settings_ai_food_analysis">AI 食物分析</string>
@@ -237,7 +237,7 @@
     <string name="settings_api_key_label">OpenRouter API 密钥</string>
     <string name="settings_replace">替换</string>
     <string name="settings_section_goals">每日营养目标</string>
-    <string name="settings_section_data">数据</string>
+    <string name="settings_section_data">数据与同步</string>
     <string name="settings_export_folder_set">已设置自动备份文件夹。每次数据变更时都会重写其中的 SoloForge-backup.json。</string>
     <string name="settings_export_folder_none">未选择自动备份文件夹。选择一个会同步的文件夹（例如 Google Drive），即可持续备份到设备之外。</string>
     <string name="settings_auto_backup_last_success">上次自动备份：%1$s</string>
@@ -270,6 +270,22 @@
     <string name="settings_health_manage">管理权限</string>
     <string name="settings_health_sync_now">立即同步</string>
     <string name="settings_health_last_sync">上次同步：%1$s</string>
+    <string name="settings_section_nutrition">营养</string>
+    <string name="settings_section_appearance">外观</string>
+    <string name="settings_summary_no_reminders">无提醒</string>
+    <string name="settings_summary_protein">蛋白质 %1$d 克</string>
+    <string name="settings_summary_ai_off">已关闭</string>
+    <string name="settings_summary_key_missing">未设置 API 密钥</string>
+    <string name="settings_summary_weigh_in">提醒：%1$s %2$s</string>
+    <string name="settings_summary_weigh_in_off">无称重提醒</string>
+    <string name="settings_summary_backup_on">自动备份已开启</string>
+    <string name="settings_summary_backup_off">自动备份已关闭</string>
+    <string name="settings_summary_backup_failed">自动备份失败</string>
+    <string name="settings_summary_health_on">Health Connect 已开启</string>
+    <string name="settings_summary_health_off">Health Connect 已关闭</string>
+    <plurals name="settings_summary_reminders">
+        <item quantity="other">%1$d 个提醒</item>
+    </plurals>
     <string name="settings_section_about">关于</string>
     <string name="settings_about_line1">Solo Forge 是基于 GPL-3.0 许可证发布的自由开源软件。</string>
     <string name="settings_about_line2">没有后端。没有账号。没有统计分析。只有在你开始分析餐食时，食物图片才会发送到 OpenRouter。</string>

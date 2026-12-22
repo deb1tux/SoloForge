@@ -3,6 +3,7 @@ package com.kbul.spicycrab.ui.settings
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +18,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.FilterChip
@@ -39,6 +42,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.expand
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -56,7 +64,10 @@ import com.kbul.spicycrab.network.AnalysisEndpoint
 import kotlin.math.roundToInt
 import com.kbul.spicycrab.ui.common.energyLabel
 import com.kbul.spicycrab.ui.common.EnergyField
+import com.kbul.spicycrab.ui.common.energyInt
+import com.kbul.spicycrab.ui.common.energyUnit
 import com.kbul.spicycrab.data.backup.AutoBackupStatus
+import com.kbul.spicycrab.data.prefs.AppSettings
 import com.kbul.spicycrab.data.prefs.NutritionGoals
 import com.kbul.spicycrab.domain.fasting.FastingMode
 import com.kbul.spicycrab.ui.fasting.FastingModeChips
@@ -81,6 +92,8 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
         }
     }
 
+    val backupFailed = s.exportFolderUri != null && autoBackupStatus.failed
+
     Box(Modifier.fillMaxSize()) {
     Column(
         Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()),
@@ -88,7 +101,10 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     ) {
         Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium)
 
-        SectionCard(stringResource(R.string.fasting_title)) {
+        SectionCard(
+            title = stringResource(R.string.fasting_title),
+            summary = fastingSummary(s),
+        ) {
             DefaultModeDropdown(s.defaultFastingModeName, s.customFastHours, viewModel::setDefaultFastingMode)
             SwitchRow(
                 stringResource(R.string.settings_almost_there),
@@ -102,13 +118,34 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
             )
         }
 
-        SectionCard(stringResource(R.string.settings_section_ai)) {
+        SectionCard(
+            title = stringResource(R.string.settings_section_nutrition),
+            summary = nutritionSummary(s.goals),
+        ) {
+            SubHeading(stringResource(R.string.settings_section_goals))
+            GoalsForm(s.goals, viewModel::setGoals)
+            SubHeading(stringResource(R.string.settings_section_profile))
+            Text(
+                stringResource(R.string.settings_profile_desc),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OutlinedButton(onClick = { showProfile = true }) {
+                Text(stringResource(R.string.settings_profile_edit))
+            }
             SwitchRow(stringResource(R.string.settings_barcode_lookup), s.barcodeLookupEnabled, viewModel::setBarcodeLookupEnabled)
             Text(
                 stringResource(R.string.settings_barcode_lookup_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            SwitchRow(stringResource(R.string.settings_save_photo), s.savePhotoLocally, viewModel::setSavePhotoLocally)
+        }
+
+        SectionCard(
+            title = stringResource(R.string.settings_section_ai),
+            summary = aiSummary(s, hasKey),
+        ) {
             SwitchRow(stringResource(R.string.settings_ai_food_analysis), s.aiFeaturesEnabled, viewModel::setAiFeaturesEnabled)
             if (s.aiFeaturesEnabled) {
                 ApiKeyField(hasKey, viewModel::setApiKey, viewModel::clearApiKey)
@@ -134,33 +171,10 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
             }
         }
 
-        SectionCard(stringResource(R.string.settings_section_profile)) {
-            Text(
-                stringResource(R.string.settings_profile_desc),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            OutlinedButton(onClick = { showProfile = true }) {
-                Text(stringResource(R.string.settings_profile_edit))
-            }
-        }
-
-        SectionCard(stringResource(R.string.settings_section_goals)) {
-            GoalsForm(s.goals, viewModel::setGoals)
-        }
-
-        SectionCard(stringResource(R.string.settings_section_data)) {
-            ExportFolderRow(s.exportFolderUri, autoBackupStatus, viewModel::setExportFolder)
-            SwitchRow(stringResource(R.string.settings_save_photo), s.savePhotoLocally, viewModel::setSavePhotoLocally)
-            BackupButtons(
-                onExport = viewModel::exportBackup,
-                onImport = viewModel::importBackup,
-            )
-        }
-
-        SectionCard(stringResource(R.string.nav_weight)) {
-            SwitchRow(stringResource(R.string.settings_use_kg), s.weightUnitKg, viewModel::setWeightUnitKg)
-            SwitchRow(stringResource(R.string.settings_use_kj), s.energyUnitKj, viewModel::setEnergyUnitKj)
+        SectionCard(
+            title = stringResource(R.string.nav_weight),
+            summary = weighInSummary(s),
+        ) {
             SwitchRow(stringResource(R.string.settings_weigh_in_reminder), s.weighInEnabled, viewModel::setWeighInEnabled)
             if (s.weighInEnabled) {
                 WeighInTimeRow(
@@ -172,11 +186,28 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
             }
         }
 
-        if (viewModel.healthConnectAvailable) {
-            HealthConnectSection(s.healthImportEnabled, s.healthExportEnabled, s.healthLastSyncEpoch, viewModel)
+        SectionCard(
+            title = stringResource(R.string.settings_section_data),
+            summary = dataSummary(s, backupFailed, viewModel.healthConnectAvailable),
+            summaryIsError = backupFailed,
+        ) {
+            ExportFolderRow(s.exportFolderUri, autoBackupStatus, viewModel::setExportFolder)
+            BackupButtons(
+                onExport = viewModel::exportBackup,
+                onImport = viewModel::importBackup,
+            )
+            if (viewModel.healthConnectAvailable) {
+                HealthConnectSection(s.healthImportEnabled, s.healthExportEnabled, s.healthLastSyncEpoch, viewModel)
+            }
         }
 
-        SectionCard(stringResource(R.string.settings_section_tabs)) {
+        SectionCard(
+            title = stringResource(R.string.settings_section_appearance),
+            summary = appearanceSummary(s.weightUnitKg),
+        ) {
+            SwitchRow(stringResource(R.string.settings_use_kg), s.weightUnitKg, viewModel::setWeightUnitKg)
+            SwitchRow(stringResource(R.string.settings_use_kj), s.energyUnitKj, viewModel::setEnergyUnitKj)
+            SubHeading(stringResource(R.string.settings_section_tabs))
             Text(
                 stringResource(R.string.settings_tabs_desc),
                 style = MaterialTheme.typography.bodyMedium,
@@ -188,7 +219,10 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
             SwitchRow(stringResource(R.string.settings_show_workout_tab), s.showWorkoutTab, viewModel::setShowWorkoutTab)
         }
 
-        SectionCard(stringResource(R.string.settings_section_about)) {
+        SectionCard(
+            title = stringResource(R.string.settings_section_about),
+            summary = stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
+        ) {
             Text(
                 stringResource(R.string.settings_about_line1),
                 style = MaterialTheme.typography.bodyLarge,
@@ -235,17 +269,110 @@ private fun DefaultModeDropdown(currentName: String, customHours: Int, onSelecte
 }
 
 @Composable
-private fun SectionCard(title: String, content: @Composable () -> Unit) {
+private fun SectionCard(
+    title: String,
+    summary: String,
+    summaryIsError: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    // Saveable, so launchers inside an open card are re-registered after activity recreation.
+    var expanded by rememberSaveable { mutableStateOf(false) }
     ElevatedCard(Modifier.fillMaxWidth()) {
-        Column(
-            Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable(role = Role.Button) { expanded = !expanded }
+                .semantics {
+                    if (expanded) collapse { expanded = false; true } else expand { expanded = true; true }
+                }
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(title, style = MaterialTheme.typography.titleLarge)
-            content()
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleLarge)
+                if (!expanded) {
+                    Text(
+                        summary,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (summaryIsError) MaterialTheme.colorScheme.error
+                        else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Icon(
+                if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+                contentDescription = null,
+            )
+        }
+        AnimatedVisibility(expanded) {
+            Column(
+                Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) { content() }
         }
     }
 }
+
+@Composable
+private fun SubHeading(text: String) {
+    Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
+}
+
+@Composable
+private fun fastingSummary(s: AppSettings): String {
+    val mode = FastingMode.label(s.defaultFastingModeName, s.customFastHours * 3600L)
+    val reminders = listOf(s.almostThereEnabled, s.eatingWindowClosingEnabled).count { it }
+    val remindersText = if (reminders == 0) {
+        stringResource(R.string.settings_summary_no_reminders)
+    } else {
+        pluralStringResource(R.plurals.settings_summary_reminders, reminders, reminders)
+    }
+    return "$mode · $remindersText"
+}
+
+@Composable
+private fun nutritionSummary(goals: NutritionGoals): String =
+    "${energyInt(goals.kcal)} ${energyUnit()} · " +
+        stringResource(R.string.settings_summary_protein, goals.proteinG)
+
+@Composable
+private fun aiSummary(s: AppSettings, hasKey: Boolean): String {
+    if (!s.aiFeaturesEnabled) return stringResource(R.string.settings_summary_ai_off)
+    val config = FoodAnalysisModels.resolve(s.foodAnalysisModel, s.foodAnalysisModelCustomId)
+    val model = stringResource(config.labelRes())
+    // Mirrors FoodRepository: only an own endpoint works without a key.
+    val ownEndpoint = s.foodAnalysisModel == FoodAnalysisModels.TOKEN_CUSTOM && s.foodAnalysisEndpoint.isNotBlank()
+    return if (hasKey || ownEndpoint) model else "$model · ${stringResource(R.string.settings_summary_key_missing)}"
+}
+
+@Composable
+private fun weighInSummary(s: AppSettings): String {
+    if (!s.weighInEnabled) return stringResource(R.string.settings_summary_weigh_in_off)
+    val day = java.time.DayOfWeek.of(s.weighInDayOfWeek)
+        .getDisplayName(java.time.format.TextStyle.SHORT, LocalLocale.current.platformLocale)
+    val time = String.format(Locale.US, "%02d:%02d", s.weighInHour, s.weighInMinute)
+    return stringResource(R.string.settings_summary_weigh_in, day, time)
+}
+
+@Composable
+private fun dataSummary(s: AppSettings, backupFailed: Boolean, healthAvailable: Boolean): String {
+    val backup = stringResource(
+        when {
+            backupFailed -> R.string.settings_summary_backup_failed
+            s.exportFolderUri != null -> R.string.settings_summary_backup_on
+            else -> R.string.settings_summary_backup_off
+        }
+    )
+    if (!healthAvailable) return backup
+    val health = stringResource(
+        if (s.healthImportEnabled || s.healthExportEnabled) R.string.settings_summary_health_on
+        else R.string.settings_summary_health_off
+    )
+    return "$backup · $health"
+}
+
+@Composable
+private fun appearanceSummary(useKg: Boolean): String = "${if (useKg) "kg" else "lb"} · ${energyUnit()}"
 
 @Composable
 private fun ApiKeyField(hasKey: Boolean, onSet: (String) -> Unit, onClear: () -> Unit) {
@@ -455,45 +582,44 @@ private fun HealthConnectSection(
         viewModel.onHealthExportResult(granted)
     }
 
-    SectionCard(stringResource(R.string.settings_section_health)) {
-        Text(
-            stringResource(R.string.settings_health_desc),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        SwitchRow(stringResource(R.string.settings_health_import), importEnabled) { want ->
-            if (want) importLauncher.launch(viewModel.healthImportPermissions)
-            else viewModel.setHealthImportEnabled(false)
-        }
-        SwitchRow(stringResource(R.string.settings_health_export), exportEnabled) { want ->
-            if (want) exportLauncher.launch(viewModel.healthExportPermissions)
-            else viewModel.setHealthExportEnabled(false)
-        }
-        if (importEnabled || exportEnabled) {
-            OutlinedButton(
-                onClick = { viewModel.syncHealthNow() },
-                modifier = Modifier.fillMaxWidth().height(48.dp),
-            ) { Text(stringResource(R.string.settings_health_sync_now)) }
-            if (lastSyncEpoch > 0) {
-                Text(
-                    stringResource(
-                        R.string.settings_health_last_sync,
-                        java.text.DateFormat.getDateTimeInstance().format(java.util.Date(lastSyncEpoch)),
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        OutlinedButton(
-            onClick = {
-                runCatching {
-                    context.startActivity(Intent("androidx.health.connect.action.HEALTH_CONNECT_SETTINGS"))
-                }
-            },
-            modifier = Modifier.fillMaxWidth().height(48.dp),
-        ) { Text(stringResource(R.string.settings_health_manage)) }
+    SubHeading(stringResource(R.string.settings_section_health))
+    Text(
+        stringResource(R.string.settings_health_desc),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    SwitchRow(stringResource(R.string.settings_health_import), importEnabled) { want ->
+        if (want) importLauncher.launch(viewModel.healthImportPermissions)
+        else viewModel.setHealthImportEnabled(false)
     }
+    SwitchRow(stringResource(R.string.settings_health_export), exportEnabled) { want ->
+        if (want) exportLauncher.launch(viewModel.healthExportPermissions)
+        else viewModel.setHealthExportEnabled(false)
+    }
+    if (importEnabled || exportEnabled) {
+        OutlinedButton(
+            onClick = { viewModel.syncHealthNow() },
+            modifier = Modifier.fillMaxWidth().height(48.dp),
+        ) { Text(stringResource(R.string.settings_health_sync_now)) }
+        if (lastSyncEpoch > 0) {
+            Text(
+                stringResource(
+                    R.string.settings_health_last_sync,
+                    java.text.DateFormat.getDateTimeInstance().format(java.util.Date(lastSyncEpoch)),
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+    OutlinedButton(
+        onClick = {
+            runCatching {
+                context.startActivity(Intent("androidx.health.connect.action.HEALTH_CONNECT_SETTINGS"))
+            }
+        },
+        modifier = Modifier.fillMaxWidth().height(48.dp),
+    ) { Text(stringResource(R.string.settings_health_manage)) }
 }
 
 @Composable

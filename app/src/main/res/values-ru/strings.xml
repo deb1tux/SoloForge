@@ -232,7 +232,7 @@
     <string name="settings_default_mode">Режим голодания по умолчанию</string>
     <string name="settings_almost_there">Подбадривание «Почти получилось»</string>
     <string name="settings_eating_window_reminder">Напоминание о закрытии пищевого окна</string>
-    <string name="settings_section_ai">ИИ / API</string>
+    <string name="settings_section_ai">ИИ-анализ</string>
     <string name="settings_barcode_lookup">Поиск по штрихкоду</string>
     <string name="settings_barcode_lookup_desc">Отсканированные штрихкоды отправляются в Open Food Facts (openfoodfacts.org), чтобы получить данные с этикетки. Отправляется только номер штрихкода. Работает без ИИ и ключа API; по умолчанию выключено.</string>
     <string name="settings_ai_food_analysis">Анализ еды с помощью ИИ</string>
@@ -243,7 +243,7 @@
     <string name="settings_api_key_label">Ключ API OpenRouter</string>
     <string name="settings_replace">Заменить</string>
     <string name="settings_section_goals">Дневные цели питания</string>
-    <string name="settings_section_data">Данные</string>
+    <string name="settings_section_data">Данные и синхронизация</string>
     <string name="settings_export_folder_set">Папка автокопий задана. SoloForge-backup.json перезаписывается там при каждом изменении.</string>
     <string name="settings_export_folder_none">Папка автокопий не выбрана. Выберите синхронизируемую папку (напр. Google Drive) для непрерывного резервного копирования вне устройства.</string>
     <string name="settings_auto_backup_last_success">Последняя автоматическая копия: %1$s</string>
@@ -276,6 +276,25 @@
     <string name="settings_health_manage">Управление разрешениями</string>
     <string name="settings_health_sync_now">Синхронизировать сейчас</string>
     <string name="settings_health_last_sync">Последняя синхронизация: %1$s</string>
+    <string name="settings_section_nutrition">Питание</string>
+    <string name="settings_section_appearance">Внешний вид</string>
+    <string name="settings_summary_no_reminders">Без напоминаний</string>
+    <string name="settings_summary_protein">%1$d г белка</string>
+    <string name="settings_summary_ai_off">Выключен</string>
+    <string name="settings_summary_key_missing">Нет ключа API</string>
+    <string name="settings_summary_weigh_in">Напоминание: %1$s, %2$s</string>
+    <string name="settings_summary_weigh_in_off">Без напоминания о взвешивании</string>
+    <string name="settings_summary_backup_on">Автокопия включена</string>
+    <string name="settings_summary_backup_off">Автокопия выключена</string>
+    <string name="settings_summary_backup_failed">Ошибка автокопии</string>
+    <string name="settings_summary_health_on">Health Connect включён</string>
+    <string name="settings_summary_health_off">Health Connect выключен</string>
+    <plurals name="settings_summary_reminders">
+        <item quantity="one">%1$d напоминание</item>
+        <item quantity="few">%1$d напоминания</item>
+        <item quantity="many">%1$d напоминаний</item>
+        <item quantity="other">%1$d напоминания</item>
+    </plurals>
     <string name="settings_section_about">О приложении</string>
     <string name="settings_about_line1">Solo Forge — свободное ПО с открытым кодом под лицензией GPL-3.0.</string>
     <string name="settings_about_line2">Без сервера. Без аккаунтов. Без аналитики. Фото еды отправляются в OpenRouter только когда вы запускаете анализ.</string>
