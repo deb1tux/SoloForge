@@ -38,6 +38,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -380,7 +381,12 @@ private fun WorkoutHistoryRow(session: WorkoutSession, onClick: () -> Unit) {
                 )
             }
             if (session.notes.isNotBlank()) {
-                Text(stringResource(R.string.common_quoted, session.notes), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    stringResource(R.string.common_quoted, session.notes),
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

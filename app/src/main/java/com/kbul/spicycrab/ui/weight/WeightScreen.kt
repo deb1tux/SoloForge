@@ -46,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -248,7 +249,12 @@ private fun WeightRow(
                 Text("${"%.1f".format(displayValue)} $unit", style = MaterialTheme.typography.titleMedium)
                 Text(ts, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (entry.note.isNotBlank()) {
-                    Text(stringResource(R.string.common_quoted, entry.note), style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        stringResource(R.string.common_quoted, entry.note),
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
             OutlinedButton(onClick = onClick) { Text(stringResource(R.string.common_edit)) }
