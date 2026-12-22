@@ -10,11 +10,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Keyboard
+import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -162,11 +161,12 @@ private fun FoodListContent(
                     ) {
                         Icon(Icons.Outlined.Keyboard, contentDescription = stringResource(R.string.food_describe_cd))
                     }
-                    ExtendedFloatingActionButton(
+                    SmallFloatingActionButton(
                         onClick = onAddClick,
-                        icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                        text = { Text(stringResource(R.string.food_analyze_photo)) },
-                    )
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    ) {
+                        Icon(Icons.Outlined.PhotoCamera, contentDescription = stringResource(R.string.food_analyze_photo))
+                    }
                 }
             }
         }
