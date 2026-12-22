@@ -139,6 +139,7 @@
     <string name="capture_permission_required">Нужно разрешение на камеру.</string>
     <string name="capture_error">Не удалось сделать фото. Проверьте камеру и попробуйте снова.</string>
     <string name="capture_tap">Нажмите, чтобы снять</string>
+    <string name="capture_pick_gallery">Выбрать из галереи</string>
     <string name="analyze_describe_title">Опишите блюдо</string>
     <string name="analyze_review_title">Проверьте блюдо</string>
     <string name="analyze_captured_cd">Снятое блюдо</string>

@@ -136,6 +136,7 @@
     <string name="capture_permission_required">需要相機權限。</string>
     <string name="capture_error">無法拍攝照片。請檢查相機後再試一次。</string>
     <string name="capture_tap">輕觸拍照</string>
+    <string name="capture_pick_gallery">從相簿選擇</string>
     <string name="analyze_describe_title">描述餐點</string>
     <string name="analyze_review_title">檢查餐點</string>
     <string name="analyze_captured_cd">已拍攝的餐點</string>

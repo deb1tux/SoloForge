@@ -138,6 +138,7 @@
     <string name="capture_permission_required">É necessária a permissão da câmera.</string>
     <string name="capture_error">Não foi possível tirar a foto. Verifique a câmera e tente novamente.</string>
     <string name="capture_tap">Toque para capturar</string>
+    <string name="capture_pick_gallery">Escolher da galeria</string>
     <string name="analyze_describe_title">Descrever refeição</string>
     <string name="analyze_review_title">Revisar refeição</string>
     <string name="analyze_captured_cd">Refeição fotografada</string>
