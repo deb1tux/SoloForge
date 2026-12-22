@@ -1,6 +1,5 @@
 package com.kbul.spicycrab.ui.workout
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kbul.spicycrab.R
+import com.kbul.spicycrab.ui.common.EntryCard
 import com.kbul.spicycrab.data.db.entities.WorkoutSession
 import com.kbul.spicycrab.domain.workout.ActiveWorkoutState
 import com.kbul.spicycrab.domain.workout.WorkoutMode
@@ -109,7 +109,11 @@ fun WorkoutScreen(viewModel: WorkoutViewModel = hiltViewModel()) {
         if (state.history.isNotEmpty()) {
             Text(stringResource(R.string.common_history), style = MaterialTheme.typography.titleMedium)
             state.history.take(20).forEach { session ->
-                WorkoutHistoryRow(session) { viewModel.openEdit(session) }
+                WorkoutHistoryRow(
+                    session,
+                    onClick = { viewModel.openEdit(session) },
+                    onDelete = { viewModel.deleteSession(session) },
+                )
             }
         }
     }
@@ -118,7 +122,6 @@ fun WorkoutScreen(viewModel: WorkoutViewModel = hiltViewModel()) {
         EditWorkoutSheet(
             session = session,
             onSave = viewModel::saveEdit,
-            onDelete = viewModel::deleteSession,
             onDismiss = viewModel::dismissEdit,
         )
     }
@@ -350,13 +353,19 @@ private fun EndButton(onStop: () -> Unit) {
 }
 
 @Composable
-private fun WorkoutHistoryRow(session: WorkoutSession, onClick: () -> Unit) {
+private fun WorkoutHistoryRow(session: WorkoutSession, onClick: () -> Unit, onDelete: () -> Unit) {
     val zone = ZoneId.systemDefault()
     val formatter = DateTimeFormatter.ofPattern("MMM d · HH:mm")
     val ts = formatter.format(Instant.ofEpochMilli(session.startEpoch).atZone(zone))
     val mode = WorkoutMode.fromName(session.modeName)
     val edited = session.lastModifiedEpoch > (session.endEpoch ?: session.startEpoch) + 1500
-    ElevatedCard(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+    EntryCard(
+        onClick = onClick,
+        deleteTitle = stringResource(R.string.workout_delete_title),
+        deleteText = stringResource(R.string.workout_delete_text, ts),
+        onDelete = onDelete,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
         Column(Modifier.padding(14.dp)) {
             Text(
                 "${stringResource(mode.labelRes)} · ${formatHms(session.totalSeconds)}",

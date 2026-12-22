@@ -6,7 +6,6 @@
     <string name="common_cancel">Cancel</string>
     <string name="common_ok">OK</string>
     <string name="common_next">Next</string>
-    <string name="common_edit">Edit</string>
     <string name="common_delete">Delete</string>
     <string name="common_clear">Clear</string>
     <string name="common_close">Close</string>
@@ -71,7 +70,8 @@
     <string name="fast_edit_error_end_before_start">End must be after start.</string>
     <string name="fast_edit_error_future">Fast times cannot be in the future.</string>
     <string name="fast_edit_error_active_exists">End the current fast before restoring another active fast.</string>
-    <string name="fast_edit_delete">Delete fast</string>
+    <string name="fast_delete_title">Delete fast?</string>
+    <string name="fast_delete_text">Remove this fast (%1$s). This can’t be undone.</string>
 
     <!-- Home -->
     <string name="home_today">Today</string>
@@ -101,6 +101,8 @@
 
     <!-- Weight -->
     <string name="weight_log">Log weight</string>
+    <string name="weight_delete_title">Delete weigh-in?</string>
+    <string name="weight_delete_text">Remove the %1$s entry (%2$s). This can’t be undone.</string>
     <string name="weight_edit_title">Edit weight</string>
     <string name="weight_label">Weight (%1$s)</string>
     <string name="weight_note_optional">Note (optional)</string>
@@ -121,7 +123,6 @@
     <string name="food_macros_line">%1$d %5$s · P%2$d / C%3$d / F%4$d</string>
     <string name="food_edit_title">Edit meal</string>
     <string name="food_reanalyze_hint">Add a comment describing the meal to re-analyze without a photo.</string>
-    <string name="food_delete_entry">Delete entry</string>
     <string name="quick_add">Quick add</string>
     <string name="preset_save">Save as preset</string>
     <string name="preset_saved">Saved to quick add ✓</string>
@@ -167,6 +168,13 @@
     <string name="error_ai_disabled">AI features are disabled in Settings.</string>
     <string name="error_barcode_disabled">Barcode lookup is turned off in Settings.</string>
     <string name="food_scan_barcode_cd">Scan a barcode</string>
+    <string name="food_day_today">Today</string>
+    <string name="food_day_yesterday">Yesterday</string>
+    <string name="food_repeat">Log again</string>
+    <string name="food_repeat_notice">Copied from “%1$s”. Check the amount and time before saving.</string>
+    <string name="common_more_actions">More actions</string>
+    <string name="food_delete_title">Delete entry?</string>
+    <string name="food_delete_text">Remove “%1$s” from your food log. This can’t be undone.</string>
     <string name="scan_hint">Point the camera at the barcode</string>
     <string name="barcode_found_notice">From Open Food Facts, per 100 g. Use “Adjust total weight” to set how much you ate.</string>
     <string name="barcode_not_found">Barcode %1$s isn’t in Open Food Facts. Enter the values from the label.</string>
@@ -223,7 +231,8 @@
     <string name="workout_rest_minutes">Rest minutes</string>
     <string name="label_notes">Notes</string>
     <string name="workout_error_nonnegative">Values must be non-negative.</string>
-    <string name="workout_delete">Delete workout</string>
+    <string name="workout_delete_title">Delete workout?</string>
+    <string name="workout_delete_text">Remove this workout (%1$s). This can’t be undone.</string>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>

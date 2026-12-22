@@ -4,7 +4,6 @@
     <string name="common_cancel">İptal</string>
     <string name="common_ok">Tamam</string>
     <string name="common_next">İleri</string>
-    <string name="common_edit">Düzenle</string>
     <string name="common_delete">Sil</string>
     <string name="common_clear">Kaldır</string>
     <string name="common_close">Kapat</string>
@@ -69,7 +68,8 @@
     <string name="fast_edit_error_end_before_start">Bitiş, başlangıçtan sonra olmalı.</string>
     <string name="fast_edit_error_future">Oruç saatleri gelecekte olamaz.</string>
     <string name="fast_edit_error_active_exists">Başka bir etkin orucu geri yüklemeden önce mevcut orucu bitirin.</string>
-    <string name="fast_edit_delete">Orucu sil</string>
+    <string name="fast_delete_title">Oruç silinsin mi?</string>
+    <string name="fast_delete_text">Bu oruç (%1$s) silinecek. Bu işlem geri alınamaz.</string>
 
     <!-- Home -->
     <string name="home_today">Bugün</string>
@@ -99,6 +99,8 @@
 
     <!-- Weight -->
     <string name="weight_log">Kilo kaydet</string>
+    <string name="weight_delete_title">Kilo kaydı silinsin mi?</string>
+    <string name="weight_delete_text">%1$s kaydı (%2$s) silinecek. Bu işlem geri alınamaz.</string>
     <string name="weight_edit_title">Kiloyu düzenle</string>
     <string name="weight_label">Kilo (%1$s)</string>
     <string name="weight_note_optional">Not (isteğe bağlı)</string>
@@ -119,7 +121,6 @@
     <string name="food_macros_line">%1$d %5$s · P%2$d / K%3$d / Y%4$d</string>
     <string name="food_edit_title">Öğünü düzenle</string>
     <string name="food_reanalyze_hint">Fotoğrafsız yeniden analiz için öğünü tarif eden bir yorum ekleyin.</string>
-    <string name="food_delete_entry">Kaydı sil</string>
     <string name="quick_add">Hızlı ekle</string>
     <string name="preset_save">Şablon olarak kaydet</string>
     <string name="preset_saved">Hızlı ekleye kaydedildi ✓</string>
@@ -165,6 +166,13 @@
     <string name="error_ai_disabled">Yapay zekâ özellikleri Ayarlar\'da devre dışı.</string>
     <string name="error_barcode_disabled">Barkod arama Ayarlar’da kapalı.</string>
     <string name="food_scan_barcode_cd">Barkod tara</string>
+    <string name="food_day_today">Bugün</string>
+    <string name="food_day_yesterday">Dün</string>
+    <string name="food_repeat">Tekrar kaydet</string>
+    <string name="food_repeat_notice">“%1$s” kaydından kopyalandı. Kaydetmeden önce miktarı ve saati kontrol edin.</string>
+    <string name="common_more_actions">Diğer işlemler</string>
+    <string name="food_delete_title">Kayıt silinsin mi?</string>
+    <string name="food_delete_text">“%1$s” yemek günlüğünden kaldırılacak. Bu işlem geri alınamaz.</string>
     <string name="scan_hint">Kamerayı barkoda doğrultun</string>
     <string name="barcode_found_notice">Open Food Facts’ten, 100 g başına. Ne kadar yediğinizi “Toplam ağırlığı ayarla” ile girin.</string>
     <string name="barcode_not_found">%1$s barkodu Open Food Facts’te yok. Etiketteki değerleri girin.</string>
@@ -221,7 +229,8 @@
     <string name="workout_rest_minutes">Dinlenme dakikaları</string>
     <string name="label_notes">Notlar</string>
     <string name="workout_error_nonnegative">Değerler negatif olamaz.</string>
-    <string name="workout_delete">Antrenmanı sil</string>
+    <string name="workout_delete_title">Antrenman silinsin mi?</string>
+    <string name="workout_delete_text">Bu antrenman (%1$s) silinecek. Bu işlem geri alınamaz.</string>
 
     <!-- Settings -->
     <string name="settings_title">Ayarlar</string>

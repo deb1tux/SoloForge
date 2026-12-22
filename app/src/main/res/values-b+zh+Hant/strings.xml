@@ -4,7 +4,6 @@
     <string name="common_cancel">取消</string>
     <string name="common_ok">確定</string>
     <string name="common_next">下一步</string>
-    <string name="common_edit">編輯</string>
     <string name="common_delete">刪除</string>
     <string name="common_clear">清除</string>
     <string name="common_close">關閉</string>
@@ -69,7 +68,8 @@
     <string name="fast_edit_error_end_before_start">結束時間必須晚於開始時間。</string>
     <string name="fast_edit_error_future">斷食時間不能是未來的時間。</string>
     <string name="fast_edit_error_active_exists">請先結束目前的斷食，再還原另一次進行中的斷食。</string>
-    <string name="fast_edit_delete">刪除斷食</string>
+    <string name="fast_delete_title">刪除斷食？</string>
+    <string name="fast_delete_text">移除這次斷食（%1$s）。此操作無法復原。</string>
 
     <!-- Home -->
     <string name="home_today">今天</string>
@@ -98,6 +98,8 @@
 
     <!-- Weight -->
     <string name="weight_log">記錄體重</string>
+    <string name="weight_delete_title">刪除體重紀錄？</string>
+    <string name="weight_delete_text">移除%1$s的紀錄（%2$s）。此操作無法復原。</string>
     <string name="weight_edit_title">編輯體重</string>
     <string name="weight_label">體重（%1$s）</string>
     <string name="weight_note_optional">備註（選填）</string>
@@ -118,7 +120,6 @@
     <string name="food_macros_line">%1$d %5$s · 蛋白質 %2$d / 碳水 %3$d / 脂肪 %4$d</string>
     <string name="food_edit_title">編輯餐點</string>
     <string name="food_reanalyze_hint">新增描述這餐的備註，就能在沒有照片的情況下重新分析。</string>
-    <string name="food_delete_entry">刪除紀錄</string>
     <string name="quick_add">快速新增</string>
     <string name="preset_save">存為常用餐點</string>
     <string name="preset_saved">已儲存到快速新增 ✓</string>
@@ -164,6 +165,13 @@
     <string name="error_ai_disabled">AI 功能已在設定中停用。</string>
     <string name="error_barcode_disabled">條碼查詢已在設定中關閉。</string>
     <string name="food_scan_barcode_cd">掃描條碼</string>
+    <string name="food_day_today">今天</string>
+    <string name="food_day_yesterday">昨天</string>
+    <string name="food_repeat">再記一次</string>
+    <string name="food_repeat_notice">已從「%1$s」複製。儲存前請檢查份量和時間。</string>
+    <string name="common_more_actions">更多動作</string>
+    <string name="food_delete_title">刪除紀錄？</string>
+    <string name="food_delete_text">從飲食紀錄中移除「%1$s」。此操作無法復原。</string>
     <string name="scan_hint">將相機對準條碼</string>
     <string name="barcode_found_notice">來自 Open Food Facts，每 100 公克。用「調整總重量」設定你吃了多少。</string>
     <string name="barcode_not_found">Open Food Facts 中沒有條碼 %1$s。請依包裝標示輸入數值。</string>
@@ -219,7 +227,8 @@
     <string name="workout_rest_minutes">休息分鐘數</string>
     <string name="label_notes">備註</string>
     <string name="workout_error_nonnegative">數值不能為負數。</string>
-    <string name="workout_delete">刪除訓練</string>
+    <string name="workout_delete_title">刪除訓練？</string>
+    <string name="workout_delete_text">移除這次訓練（%1$s）。此操作無法復原。</string>
 
     <!-- Settings -->
     <string name="settings_title">設定</string>

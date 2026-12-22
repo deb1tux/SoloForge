@@ -4,7 +4,6 @@
     <string name="common_cancel">Отмена</string>
     <string name="common_ok">ОК</string>
     <string name="common_next">Далее</string>
-    <string name="common_edit">Изменить</string>
     <string name="common_delete">Удалить</string>
     <string name="common_clear">Убрать</string>
     <string name="common_close">Закрыть</string>
@@ -69,7 +68,8 @@
     <string name="fast_edit_error_end_before_start">Конец должен быть позже начала.</string>
     <string name="fast_edit_error_future">Время голодания не может быть в будущем.</string>
     <string name="fast_edit_error_active_exists">Завершите текущее голодание, прежде чем восстанавливать другое активное голодание.</string>
-    <string name="fast_edit_delete">Удалить голодание</string>
+    <string name="fast_delete_title">Удалить голодание?</string>
+    <string name="fast_delete_text">Убрать это голодание (%1$s). Это действие нельзя отменить.</string>
 
     <!-- Home -->
     <string name="home_today">Сегодня</string>
@@ -101,6 +101,8 @@
 
     <!-- Weight -->
     <string name="weight_log">Записать вес</string>
+    <string name="weight_delete_title">Удалить запись веса?</string>
+    <string name="weight_delete_text">Убрать запись %1$s (%2$s). Это действие нельзя отменить.</string>
     <string name="weight_edit_title">Изменить вес</string>
     <string name="weight_label">Вес (%1$s)</string>
     <string name="weight_note_optional">Заметка (необязательно)</string>
@@ -121,7 +123,6 @@
     <string name="food_macros_line">%1$d %5$s · Б%2$d / У%3$d / Ж%4$d</string>
     <string name="food_edit_title">Изменить приём пищи</string>
     <string name="food_reanalyze_hint">Добавьте комментарий с описанием блюда, чтобы повторить анализ без фото.</string>
-    <string name="food_delete_entry">Удалить запись</string>
     <string name="quick_add">Быстрое добавление</string>
     <string name="preset_save">Сохранить как шаблон</string>
     <string name="preset_saved">Сохранено в быстрое добавление ✓</string>
@@ -167,6 +168,13 @@
     <string name="error_ai_disabled">Функции ИИ отключены в настройках.</string>
     <string name="error_barcode_disabled">Поиск по штрихкоду отключён в настройках.</string>
     <string name="food_scan_barcode_cd">Сканировать штрихкод</string>
+    <string name="food_day_today">Сегодня</string>
+    <string name="food_day_yesterday">Вчера</string>
+    <string name="food_repeat">Добавить ещё раз</string>
+    <string name="food_repeat_notice">Скопировано из «%1$s». Проверьте количество и время перед сохранением.</string>
+    <string name="common_more_actions">Другие действия</string>
+    <string name="food_delete_title">Удалить запись?</string>
+    <string name="food_delete_text">Убрать «%1$s» из дневника питания. Это действие нельзя отменить.</string>
     <string name="scan_hint">Наведите камеру на штрихкод</string>
     <string name="barcode_found_notice">Из Open Food Facts, на 100 г. Нажмите «Изменить общий вес», чтобы указать, сколько вы съели.</string>
     <string name="barcode_not_found">Штрихкода %1$s нет в Open Food Facts. Введите значения с этикетки.</string>
@@ -225,7 +233,8 @@
     <string name="workout_rest_minutes">Минуты отдыха</string>
     <string name="label_notes">Заметки</string>
     <string name="workout_error_nonnegative">Значения не могут быть отрицательными.</string>
-    <string name="workout_delete">Удалить тренировку</string>
+    <string name="workout_delete_title">Удалить тренировку?</string>
+    <string name="workout_delete_text">Убрать эту тренировку (%1$s). Это действие нельзя отменить.</string>
 
     <!-- Settings -->
     <string name="settings_title">Настройки</string>

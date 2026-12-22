@@ -21,14 +21,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -52,6 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kbul.spicycrab.R
 import com.kbul.spicycrab.data.db.entities.WeightEntry
 import com.kbul.spicycrab.ui.common.DateTimeField
+import com.kbul.spicycrab.ui.common.EntryCard
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -238,22 +237,20 @@ private fun WeightRow(
     val zone = ZoneId.systemDefault()
     val formatter = DateTimeFormatter.ofPattern("MMM d, yyyy · HH:mm")
     val ts = formatter.format(Instant.ofEpochMilli(entry.timestampEpoch).atZone(zone))
+    val value = "${"%.1f".format(displayValue)} $unit"
 
-    ElevatedCard(Modifier.fillMaxWidth()) {
-        Row(
-            Modifier.padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text("${"%.1f".format(displayValue)} $unit", style = MaterialTheme.typography.titleMedium)
-                Text(ts, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (entry.note.isNotBlank()) {
-                    Text(stringResource(R.string.common_quoted, entry.note), style = MaterialTheme.typography.bodyMedium)
-                }
-            }
-            OutlinedButton(onClick = onClick) { Text(stringResource(R.string.common_edit)) }
-            IconButton(onClick = onDelete) {
-                Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.common_delete))
+    EntryCard(
+        onClick = onClick,
+        deleteTitle = stringResource(R.string.weight_delete_title),
+        deleteText = stringResource(R.string.weight_delete_text, value, ts),
+        onDelete = onDelete,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(14.dp)) {
+            Text(value, style = MaterialTheme.typography.titleMedium)
+            Text(ts, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (entry.note.isNotBlank()) {
+                Text(stringResource(R.string.common_quoted, entry.note), style = MaterialTheme.typography.bodyMedium)
             }
         }
     }

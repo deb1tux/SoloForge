@@ -17,7 +17,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,7 +36,6 @@ import kotlin.math.roundToLong
 fun EditWorkoutSheet(
     session: WorkoutSession,
     onSave: (WorkoutSession) -> Unit,
-    onDelete: (WorkoutSession) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -91,10 +89,6 @@ fun EditWorkoutSheet(
                     modifier = Modifier.weight(1f).height(56.dp),
                 ) { Text(stringResource(R.string.common_save)) }
             }
-            TextButton(
-                onClick = { onDelete(session) },
-                modifier = Modifier.fillMaxWidth(),
-            ) { Text(stringResource(R.string.workout_delete), color = MaterialTheme.colorScheme.error) }
         }
     }
 }

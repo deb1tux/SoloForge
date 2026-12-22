@@ -4,7 +4,6 @@
     <string name="common_cancel">Cancelar</string>
     <string name="common_ok">Aceptar</string>
     <string name="common_next">Siguiente</string>
-    <string name="common_edit">Editar</string>
     <string name="common_delete">Eliminar</string>
     <string name="common_clear">Quitar</string>
     <string name="common_close">Cerrar</string>
@@ -69,7 +68,8 @@
     <string name="fast_edit_error_end_before_start">El fin debe ser posterior al inicio.</string>
     <string name="fast_edit_error_future">Las horas del ayuno no pueden estar en el futuro.</string>
     <string name="fast_edit_error_active_exists">Finaliza el ayuno actual antes de restaurar otro ayuno activo.</string>
-    <string name="fast_edit_delete">Eliminar ayuno</string>
+    <string name="fast_delete_title">¿Eliminar ayuno?</string>
+    <string name="fast_delete_text">Quitar este ayuno (%1$s). No se puede deshacer.</string>
 
     <!-- Home -->
     <string name="home_today">Hoy</string>
@@ -99,6 +99,8 @@
 
     <!-- Weight -->
     <string name="weight_log">Registrar peso</string>
+    <string name="weight_delete_title">¿Eliminar registro de peso?</string>
+    <string name="weight_delete_text">Quitar el registro de %1$s (%2$s). No se puede deshacer.</string>
     <string name="weight_edit_title">Editar peso</string>
     <string name="weight_label">Peso (%1$s)</string>
     <string name="weight_note_optional">Nota (opcional)</string>
@@ -119,7 +121,6 @@
     <string name="food_macros_line">%1$d %5$s · P%2$d / C%3$d / G%4$d</string>
     <string name="food_edit_title">Editar comida</string>
     <string name="food_reanalyze_hint">Añade un comentario que describa la comida para reanalizar sin foto.</string>
-    <string name="food_delete_entry">Eliminar registro</string>
     <string name="quick_add">Añadir rápido</string>
     <string name="preset_save">Guardar como favorito</string>
     <string name="preset_saved">Guardado en añadir rápido ✓</string>
@@ -165,6 +166,13 @@
     <string name="error_ai_disabled">Las funciones de IA están desactivadas en Ajustes.</string>
     <string name="error_barcode_disabled">La búsqueda por código de barras está desactivada en Ajustes.</string>
     <string name="food_scan_barcode_cd">Escanear un código de barras</string>
+    <string name="food_day_today">Hoy</string>
+    <string name="food_day_yesterday">Ayer</string>
+    <string name="food_repeat">Registrar de nuevo</string>
+    <string name="food_repeat_notice">Copiado de «%1$s». Revisa la cantidad y la hora antes de guardar.</string>
+    <string name="common_more_actions">Más acciones</string>
+    <string name="food_delete_title">¿Eliminar registro?</string>
+    <string name="food_delete_text">Quitar «%1$s» de tu registro de comidas. No se puede deshacer.</string>
     <string name="scan_hint">Apunta la cámara al código de barras</string>
     <string name="barcode_found_notice">De Open Food Facts, por 100 g. Usa “Ajustar peso total” para indicar cuánto comiste.</string>
     <string name="barcode_not_found">El código %1$s no está en Open Food Facts. Introduce los valores de la etiqueta.</string>
@@ -221,7 +229,8 @@
     <string name="workout_rest_minutes">Minutos de descanso</string>
     <string name="label_notes">Notas</string>
     <string name="workout_error_nonnegative">Los valores no pueden ser negativos.</string>
-    <string name="workout_delete">Eliminar ejercicio</string>
+    <string name="workout_delete_title">¿Eliminar ejercicio?</string>
+    <string name="workout_delete_text">Quitar este ejercicio (%1$s). No se puede deshacer.</string>
 
     <!-- Settings -->
     <string name="settings_title">Ajustes</string>

@@ -16,7 +16,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,7 +41,6 @@ fun EditFastSheet(
     session: FastSession,
     activeSessionId: Long?,
     onSave: (FastSession) -> Unit,
-    onDelete: (FastSession) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -130,10 +128,6 @@ fun EditFastSheet(
                     modifier = Modifier.weight(1f).height(56.dp),
                 ) { Text(stringResource(R.string.common_save)) }
             }
-            TextButton(
-                onClick = { onDelete(session) },
-                modifier = Modifier.fillMaxWidth(),
-            ) { Text(stringResource(R.string.fast_edit_delete), color = MaterialTheme.colorScheme.error) }
         }
     }
 }

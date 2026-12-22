@@ -1,6 +1,12 @@
 package com.kbul.spicycrab.ui.food
 
-import androidx.compose.foundation.clickable
+import androidx.compose.material.icons.outlined.BookmarkAdd
+import androidx.compose.material.icons.outlined.Replay
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,7 +19,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Keyboard
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -30,13 +35,21 @@ import com.kbul.spicycrab.R
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material.icons.outlined.QrCodeScanner
+import com.kbul.spicycrab.ui.common.EntryCard
 import com.kbul.spicycrab.ui.common.energyUnit
 import com.kbul.spicycrab.ui.common.energyInt
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kbul.spicycrab.data.db.entities.FoodEntry
 import com.kbul.spicycrab.data.db.entities.MealPreset
+import android.text.format.DateFormat
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
@@ -68,6 +81,9 @@ fun FoodScreen(viewModel: FoodViewModel = hiltViewModel()) {
             onRowClick = viewModel::openEdit,
             onLogPreset = viewModel::logPreset,
             onDeletePreset = viewModel::deletePreset,
+            onRepeatEntry = viewModel::repeatEntry,
+            onSaveEntryAsPreset = viewModel::saveAsPreset,
+            onDeleteEntry = viewModel::deleteEntry,
         )
         FoodUiMode.Capture -> CaptureScreen(
             onCaptured = viewModel::onCaptured,
@@ -96,9 +112,7 @@ fun FoodScreen(viewModel: FoodViewModel = hiltViewModel()) {
             state = editingState,
             aiEnabled = aiEnabled,
             onSave = viewModel::saveEdit,
-            onDelete = viewModel::deleteEntry,
             onReanalyze = viewModel::reanalyzeEdit,
-            onSaveAsPreset = viewModel::saveAsPreset,
             onDismiss = viewModel::dismissEdit,
         )
     }
@@ -127,8 +141,15 @@ private fun FoodListContent(
     onRowClick: (FoodEntry) -> Unit,
     onLogPreset: (MealPreset) -> Unit,
     onDeletePreset: (MealPreset) -> Unit,
+    onRepeatEntry: (FoodEntry) -> Unit,
+    onSaveEntryAsPreset: (FoodEntry) -> Unit,
+    onDeleteEntry: (FoodEntry) -> Unit,
 ) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val presetSavedMessage = stringResource(R.string.preset_saved)
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
             androidx.compose.foundation.layout.Column(
                 horizontalAlignment = androidx.compose.ui.Alignment.End,
@@ -187,24 +208,85 @@ private fun FoodListContent(
                 }
                 return@Column
             }
+            val days = remember(entries) { groupByDay(entries, ZoneId.systemDefault()) }
             LazyColumn(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 12.dp),
             ) {
-                items(entries, key = { it.id }) { entry -> FoodRow(entry, onClick = { onRowClick(entry) }) }
+                days.forEach { day ->
+                    stickyHeader(key = "day-${day.date}") { DayHeader(day.date) }
+                    items(day.entries, key = { it.id }) { entry ->
+                        FoodRow(
+                            entry,
+                            onClick = { onRowClick(entry) },
+                            onRepeat = { onRepeatEntry(entry) },
+                            onSaveAsPreset = {
+                                onSaveEntryAsPreset(entry)
+                                scope.launch { snackbarHostState.showSnackbar(presetSavedMessage) }
+                            },
+                            onDelete = { onDeleteEntry(entry) },
+                        )
+                    }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun FoodRow(entry: FoodEntry, onClick: () -> Unit) {
+private fun DayHeader(date: LocalDate) {
+    val locale = LocalLocale.current.platformLocale
+    val today = LocalDate.now()
+    val label = when (date) {
+        today -> stringResource(R.string.food_day_today)
+        today.minusDays(1) -> stringResource(R.string.food_day_yesterday)
+        else -> {
+            val skeleton = if (date.year == today.year) "EEEMMMd" else "EEEMMMdy"
+            DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale).format(date)
+        }
+    }
+    Surface(color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
+        Text(
+            label,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp).semantics { heading() },
+        )
+    }
+}
+
+@Composable
+private fun FoodRow(
+    entry: FoodEntry,
+    onClick: () -> Unit,
+    onRepeat: () -> Unit,
+    onSaveAsPreset: () -> Unit,
+    onDelete: () -> Unit,
+) {
     val zone = ZoneId.systemDefault()
-    val formatter = DateTimeFormatter.ofPattern("MMM d · HH:mm")
+    val formatter = DateTimeFormatter.ofPattern("HH:mm")
     val ts = formatter.format(Instant.ofEpochMilli(entry.timestampEpoch).atZone(zone))
 
-    ElevatedCard(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+    EntryCard(
+        onClick = onClick,
+        deleteTitle = stringResource(R.string.food_delete_title),
+        deleteText = stringResource(R.string.food_delete_text, entry.itemName),
+        onDelete = onDelete,
+        modifier = Modifier.fillMaxWidth(),
+        extraMenuItems = { closeMenu ->
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.food_repeat)) },
+                leadingIcon = { Icon(Icons.Outlined.Replay, contentDescription = null) },
+                onClick = { closeMenu(); onRepeat() },
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.preset_save)) },
+                leadingIcon = { Icon(Icons.Outlined.BookmarkAdd, contentDescription = null) },
+                onClick = { closeMenu(); onSaveAsPreset() },
+            )
+        },
+    ) {
         Column(Modifier.padding(14.dp)) {
             Text(entry.itemName, style = MaterialTheme.typography.titleMedium)
             Text(
