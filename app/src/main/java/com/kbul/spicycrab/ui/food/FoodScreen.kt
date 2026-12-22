@@ -75,6 +75,7 @@ fun FoodScreen(viewModel: FoodViewModel = hiltViewModel()) {
     val lookingUp by viewModel.lookingUp.collectAsStateWithLifecycle()
     val analysisConfig by viewModel.analysisConfig.collectAsStateWithLifecycle()
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
+    val importState by viewModel.importState.collectAsStateWithLifecycle()
 
     when (val m = mode) {
         FoodUiMode.List -> FoodListContent(
@@ -99,6 +100,8 @@ fun FoodScreen(viewModel: FoodViewModel = hiltViewModel()) {
         FoodUiMode.Capture -> CaptureScreen(
             onCaptured = viewModel::onCaptured,
             onCancel = viewModel::onCaptureCancelled,
+            onImagePicked = viewModel::onImagePicked,
+            importState = importState,
         )
         FoodUiMode.Scan -> CaptureScreen(
             onCaptured = {},

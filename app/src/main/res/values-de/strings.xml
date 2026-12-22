@@ -138,6 +138,7 @@
     <string name="capture_permission_required">Kamera-Berechtigung wird benötigt.</string>
     <string name="capture_error">Das Foto konnte nicht aufgenommen werden. Prüfe die Kamera und versuche es erneut.</string>
     <string name="capture_tap">Zum Aufnehmen tippen</string>
+    <string name="capture_pick_gallery">Aus Galerie wählen</string>
     <string name="analyze_describe_title">Mahlzeit beschreiben</string>
     <string name="analyze_review_title">Mahlzeit prüfen</string>
     <string name="analyze_captured_cd">Aufgenommene Mahlzeit</string>

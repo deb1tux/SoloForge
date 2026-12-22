@@ -3,7 +3,9 @@ package com.kbul.spicycrab.ui.food
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
@@ -23,11 +25,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -55,6 +60,9 @@ fun CaptureScreen(
     onCaptured: (File) -> Unit,
     onCancel: () -> Unit,
     onBarcode: ((String) -> Unit)? = null,
+    /** Set for photo analysis only: offers an existing picture as an alternative to the shutter. */
+    onImagePicked: ((Uri) -> Unit)? = null,
+    importState: ImportState = ImportState(),
 ) {
     val context = LocalContext.current
     var hasPermission by remember {
@@ -68,7 +76,16 @@ fun CaptureScreen(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
         hasPermission = granted
-        if (!granted) onCancel()
+        // With a gallery to fall back on, a refused camera must not close the screen.
+        if (!granted && onImagePicked == null) onCancel()
+    }
+
+    // The system photo picker needs no media permission.
+    val pickLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) { uri -> if (uri != null) onImagePicked?.invoke(uri) }
+    val onPickImage: (() -> Unit)? = onImagePicked?.let {
+        { pickLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
     }
 
     LaunchedEffect(Unit) {
@@ -76,18 +93,47 @@ fun CaptureScreen(
     }
 
     if (!hasPermission) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(stringResource(R.string.capture_permission_required), style = MaterialTheme.typography.bodyLarge)
-        }
+        NoCameraContent(onCancel = onCancel, onPickImage = onPickImage, importState = importState)
         return
     }
 
-    CameraContent(onCaptured = onCaptured, onCancel = onCancel, onBarcode = onBarcode)
+    CameraContent(
+        onCaptured = onCaptured,
+        onCancel = onCancel,
+        onBarcode = onBarcode,
+        onPickImage = onPickImage,
+        importState = importState,
+    )
 }
 
 @Composable
+private fun NoCameraContent(onCancel: () -> Unit, onPickImage: (() -> Unit)?, importState: ImportState) {
+    Column(
+        modifier = Modifier.fillMaxSize().padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+    ) {
+        Text(stringResource(R.string.capture_permission_required), style = MaterialTheme.typography.bodyLarge)
+        if (onPickImage == null) return@Column
+        importState.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        if (importState.isImporting) {
+            CircularProgressIndicator()
+        } else {
+            Button(onClick = onPickImage) { Text(stringResource(R.string.capture_pick_gallery)) }
+        }
+        OutlinedButton(onClick = onCancel) { Text(stringResource(R.string.common_close)) }
+    }
+}
+
 /** With [onBarcode] set this is a scanner: frames go to [BarcodeAnalyzer] and there is no shutter. */
-private fun CameraContent(onCaptured: (File) -> Unit, onCancel: () -> Unit, onBarcode: ((String) -> Unit)?) {
+@Composable
+private fun CameraContent(
+    onCaptured: (File) -> Unit,
+    onCancel: () -> Unit,
+    onBarcode: ((String) -> Unit)?,
+    onPickImage: (() -> Unit)?,
+    importState: ImportState,
+) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val executor = remember { ContextCompat.getMainExecutor(context) }
@@ -147,33 +193,56 @@ private fun CameraContent(onCaptured: (File) -> Unit, onCancel: () -> Unit, onBa
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
+            importState.error?.let {
+                Text(it, color = MaterialTheme.colorScheme.errorContainer, style = MaterialTheme.typography.bodyMedium)
+            }
             if (onBarcode != null) {
                 Text(stringResource(R.string.scan_hint), color = Color.White, style = MaterialTheme.typography.titleMedium)
                 Box(Modifier.height(24.dp))
                 return@Column
             }
-            Button(
-                onClick = {
-                    captureError = false
-                    isCapturing = true
-                    takePhoto(
-                        context = context,
-                        imageCapture = imageCapture,
-                        executor = executor,
-                        onCaptured = {
-                            isCapturing = false
-                            onCaptured(it)
-                        },
-                        onError = {
-                            isCapturing = false
-                            captureError = true
-                        },
-                    )
-                },
-                enabled = !isCapturing,
-                modifier = Modifier.size(72.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color.White),
-            ) {}
+            Box(Modifier.fillMaxWidth()) {
+                if (onPickImage != null) {
+                    IconButton(
+                        onClick = onPickImage,
+                        enabled = !isCapturing && !importState.isImporting,
+                        modifier = Modifier.align(Alignment.CenterStart).size(56.dp),
+                    ) {
+                        if (importState.isImporting) {
+                            CircularProgressIndicator(Modifier.size(24.dp), color = Color.White, strokeWidth = 2.dp)
+                        } else {
+                            Icon(
+                                Icons.Outlined.PhotoLibrary,
+                                contentDescription = stringResource(R.string.capture_pick_gallery),
+                                tint = Color.White,
+                                modifier = Modifier.size(32.dp),
+                            )
+                        }
+                    }
+                }
+                Button(
+                    onClick = {
+                        captureError = false
+                        isCapturing = true
+                        takePhoto(
+                            context = context,
+                            imageCapture = imageCapture,
+                            executor = executor,
+                            onCaptured = {
+                                isCapturing = false
+                                onCaptured(it)
+                            },
+                            onError = {
+                                isCapturing = false
+                                captureError = true
+                            },
+                        )
+                    },
+                    enabled = !isCapturing && !importState.isImporting,
+                    modifier = Modifier.align(Alignment.Center).size(72.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.White),
+                ) {}
+            }
             Text(stringResource(R.string.capture_tap), color = Color.White)
             Box(Modifier.height(8.dp))
         }

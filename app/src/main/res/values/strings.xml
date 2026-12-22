@@ -140,6 +140,7 @@
     <string name="capture_permission_required">Camera permission is required.</string>
     <string name="capture_error">Could not capture a photo. Check the camera and try again.</string>
     <string name="capture_tap">Tap to capture</string>
+    <string name="capture_pick_gallery">Choose from gallery</string>
     <string name="analyze_describe_title">Describe meal</string>
     <string name="analyze_review_title">Review meal</string>
     <string name="analyze_captured_cd">Captured meal</string>

@@ -137,6 +137,7 @@
     <string name="capture_permission_required">需要相机权限。</string>
     <string name="capture_error">无法拍摄照片。请检查相机后重试。</string>
     <string name="capture_tap">点按拍照</string>
+    <string name="capture_pick_gallery">从相册选择</string>
     <string name="analyze_describe_title">描述餐食</string>
     <string name="analyze_review_title">核对餐食</string>
     <string name="analyze_captured_cd">已拍摄的餐食</string>

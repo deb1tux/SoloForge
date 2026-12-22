@@ -139,6 +139,7 @@
     <string name="capture_permission_required">L\'autorisation de la caméra est requise.</string>
     <string name="capture_error">Impossible de prendre la photo. Vérifiez la caméra et réessayez.</string>
     <string name="capture_tap">Touchez pour capturer</string>
+    <string name="capture_pick_gallery">Choisir dans la galerie</string>
     <string name="analyze_describe_title">Décrire le repas</string>
     <string name="analyze_review_title">Vérifier le repas</string>
     <string name="analyze_captured_cd">Repas photographié</string>

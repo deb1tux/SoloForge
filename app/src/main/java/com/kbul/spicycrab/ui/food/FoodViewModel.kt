@@ -1,6 +1,7 @@
 package com.kbul.spicycrab.ui.food
 
 import android.content.Context
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kbul.spicycrab.R
@@ -22,6 +23,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.io.File
@@ -42,6 +44,11 @@ data class AnalyzeState(
     val savedOk: Boolean = false,
 )
 
+data class ImportState(
+    val isImporting: Boolean = false,
+    val error: String? = null,
+)
+
 data class EditingState(
     val entry: FoodEntry,
     val isReanalyzing: Boolean = false,
@@ -58,6 +65,10 @@ class FoodViewModel @Inject constructor(
 ) : ViewModel() {
     private var analysisJob: Job? = null
     private var reanalysisJob: Job? = null
+    private var importJob: Job? = null
+
+    private val _import = MutableStateFlow(ImportState())
+    val importState: StateFlow<ImportState> = _import.asStateFlow()
 
     val aiEnabled: StateFlow<Boolean> = settings.settings.map { it.aiFeaturesEnabled }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
@@ -110,6 +121,7 @@ class FoodViewModel @Inject constructor(
 
     fun goToCapture() {
         if (!aiEnabled.value) return
+        _import.value = ImportState()
         _mode.value = FoodUiMode.Capture
     }
 
@@ -129,7 +141,27 @@ class FoodViewModel @Inject constructor(
         _mode.value = FoodUiMode.Analyze(file)
     }
 
+    fun onImagePicked(uri: Uri) {
+        if (!aiEnabled.value || _mode.value != FoodUiMode.Capture) return
+        importJob?.cancel()
+        _import.value = ImportState(isImporting = true)
+        importJob = viewModelScope.launch {
+            try {
+                val file = FoodPhotoFiles.importCapture(context, uri)
+                _import.value = ImportState()
+                onCaptured(file)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Raw, like analysis errors: it's the only diagnostic a bug report will carry.
+                _import.value = ImportState(error = e.message ?: e.toString())
+            }
+        }
+    }
+
     fun onCaptureCancelled() {
+        importJob?.cancel()
+        _import.value = ImportState()
         _mode.value = FoodUiMode.List
     }
 
@@ -333,6 +365,8 @@ class FoodViewModel @Inject constructor(
     private fun closeAiFlows() {
         analysisJob?.cancel()
         reanalysisJob?.cancel()
+        importJob?.cancel()
+        _import.value = ImportState()
         FoodPhotoFiles.deleteCapture(context, (_mode.value as? FoodUiMode.Analyze)?.imageFile)
         _mode.value = FoodUiMode.List
         _analyze.value = AnalyzeState()

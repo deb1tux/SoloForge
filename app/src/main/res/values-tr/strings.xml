@@ -138,6 +138,7 @@
     <string name="capture_permission_required">Kamera izni gerekli.</string>
     <string name="capture_error">Fotoğraf çekilemedi. Kamerayı kontrol edip tekrar deneyin.</string>
     <string name="capture_tap">Çekmek için dokunun</string>
+    <string name="capture_pick_gallery">Galeriden seç</string>
     <string name="analyze_describe_title">Öğünü tarif et</string>
     <string name="analyze_review_title">Öğünü gözden geçir</string>
     <string name="analyze_captured_cd">Çekilen öğün</string>
