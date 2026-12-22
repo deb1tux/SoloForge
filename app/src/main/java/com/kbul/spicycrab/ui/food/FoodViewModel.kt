@@ -92,6 +92,11 @@ class FoodViewModel @Inject constructor(
     val entries: StateFlow<List<FoodEntry>> = repository.observeAll()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    private val _searchQuery = MutableStateFlow("")
+    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
+
+    fun onSearchQueryChange(query: String) { _searchQuery.value = query }
+
     val presets: StateFlow<List<MealPreset>> = repository.observePresets()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 

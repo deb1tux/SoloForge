@@ -172,6 +172,9 @@
     <string name="common_more_actions">更多操作</string>
     <string name="food_delete_title">删除记录？</string>
     <string name="food_delete_text">从饮食记录中移除“%1$s”。此操作无法撤销。</string>
+    <string name="food_search_hint">搜索食物</string>
+    <string name="food_search_clear_cd">清除搜索</string>
+    <string name="food_search_no_results">没有与%1$s匹配的食物</string>
     <string name="scan_hint">将相机对准条形码</string>
     <string name="barcode_found_notice">来自 Open Food Facts，每 100 克。用“调整总重量”设置你吃了多少。</string>
     <string name="barcode_not_found">Open Food Facts 中没有条形码 %1$s。请按包装标签输入数值。</string>

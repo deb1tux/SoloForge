@@ -175,6 +175,9 @@
     <string name="common_more_actions">Другие действия</string>
     <string name="food_delete_title">Удалить запись?</string>
     <string name="food_delete_text">Убрать «%1$s» из дневника питания. Это действие нельзя отменить.</string>
+    <string name="food_search_hint">Поиск еды</string>
+    <string name="food_search_clear_cd">Очистить поиск</string>
+    <string name="food_search_no_results">Ничего не найдено по запросу %1$s</string>
     <string name="scan_hint">Наведите камеру на штрихкод</string>
     <string name="barcode_found_notice">Из Open Food Facts, на 100 г. Нажмите «Изменить общий вес», чтобы указать, сколько вы съели.</string>
     <string name="barcode_not_found">Штрихкода %1$s нет в Open Food Facts. Введите значения с этикетки.</string>

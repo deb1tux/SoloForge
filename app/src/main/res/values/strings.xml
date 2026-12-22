@@ -175,6 +175,9 @@
     <string name="common_more_actions">More actions</string>
     <string name="food_delete_title">Delete entry?</string>
     <string name="food_delete_text">Remove “%1$s” from your food log. This can’t be undone.</string>
+    <string name="food_search_hint">Search food</string>
+    <string name="food_search_clear_cd">Clear search</string>
+    <string name="food_search_no_results">No food matches %1$s</string>
     <string name="scan_hint">Point the camera at the barcode</string>
     <string name="barcode_found_notice">From Open Food Facts, per 100 g. Use “Adjust total weight” to set how much you ate.</string>
     <string name="barcode_not_found">Barcode %1$s isn’t in Open Food Facts. Enter the values from the label.</string>
