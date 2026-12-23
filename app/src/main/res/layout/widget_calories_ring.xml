@@ -53,7 +53,7 @@
             android:id="@+id/widget_energy"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="2"
+            android:layout_weight="30"
             android:autoSizeMaxTextSize="44sp"
             android:autoSizeMinTextSize="6dp"
             android:autoSizeTextType="uniform"
@@ -64,10 +64,23 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/widget_unit"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="15"
+            android:autoSizeMaxTextSize="20sp"
+            android:autoSizeMinTextSize="6dp"
+            android:autoSizeTextType="uniform"
+            android:gravity="start|center_vertical"
+            android:maxLines="1"
+            android:text="@string/unit_kcal"
+            android:textColor="@color/widget_text_secondary" />
+
+        <TextView
             android:id="@+id/widget_left"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_weight="17"
             android:autoSizeMaxTextSize="24sp"
             android:autoSizeMinTextSize="6dp"
             android:autoSizeTextType="uniform"

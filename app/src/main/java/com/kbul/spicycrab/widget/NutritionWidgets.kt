@@ -120,6 +120,7 @@ internal fun ringViews(context: Context, today: NutritionToday, kj: Boolean): Re
     RemoteViews(context.packageName, R.layout.widget_calories_ring).apply {
         bindCommon(context, today, kj)
         setTextViewText(R.id.widget_energy, formatNumber(context, energyInt(today.kcal, kj)))
+        setTextViewText(R.id.widget_unit, energyUnit(context, kj))
         // Never 0: a cached ring can carry the last fill in its layers, and setting an unchanged 0 would not clear it.
         val level = progress(today.kcal, today.kcalBudget) * MAX_IMAGE_LEVEL / PROGRESS_MAX
         setInt(R.id.widget_ring, "setImageLevel", level.coerceAtLeast(1))
