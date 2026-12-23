@@ -326,7 +326,9 @@
     <string name="notif_fasting_title">断食 · %1$s</string>
     <string name="notif_fasting_target">%1$s 达成目标</string>
     <string name="widget_fasting_description">断食进度一目了然</string>
-    <string name="widget_calories_title">今日热量</string>
+    <string name="widget_ring_title">热量圆环</string>
+    <string name="widget_left_title">剩余热量</string>
+    <string name="widget_fill_title">热量进度条</string>
     <string name="widget_calories_description">今天已摄入的热量和剩余额度</string>
     <string name="widget_macros_title">热量与营养素</string>
     <string name="widget_macros_description">今天的热量、蛋白质、碳水和脂肪</string>

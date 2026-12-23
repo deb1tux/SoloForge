@@ -6,4 +6,5 @@
     <color name="widget_track">#D5DED6</color>
     <color name="widget_energy">#2F5D50</color>
     <color name="widget_macro">#C66A32</color>
+    <color name="widget_fill">#B9D2C6</color>
 </resources>

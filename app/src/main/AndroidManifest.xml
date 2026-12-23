@@ -89,15 +89,39 @@
         </receiver>
 
         <receiver
-            android:name=".widget.CaloriesWidget"
-            android:label="@string/widget_calories_title"
+            android:name=".widget.CaloriesRingWidget"
+            android:label="@string/widget_ring_title"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/calories_widget_info" />
+                android:resource="@xml/calories_ring_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.CaloriesLeftWidget"
+            android:label="@string/widget_left_title"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/calories_left_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.CaloriesFillWidget"
+            android:label="@string/widget_fill_title"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/calories_fill_widget_info" />
         </receiver>
 
         <receiver
