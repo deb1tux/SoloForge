@@ -89,6 +89,30 @@
         </receiver>
 
         <receiver
+            android:name=".widget.CaloriesWidget"
+            android:label="@string/widget_calories_title"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/calories_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.MacrosWidget"
+            android:label="@string/widget_macros_title"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/macros_widget_info" />
+        </receiver>
+
+        <receiver
             android:name=".notifications.BootReceiver"
             android:exported="true">
             <intent-filter>

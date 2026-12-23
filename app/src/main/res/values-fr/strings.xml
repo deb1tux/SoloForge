@@ -303,6 +303,16 @@
     <string name="notif_fasting_title">Jeûne · %1$s</string>
     <string name="notif_fasting_target">Objectif à %1$s</string>
     <string name="widget_fasting_description">Votre jeûne en un coup d’œil</string>
+    <string name="widget_calories_title">Calories du jour</string>
+    <string name="widget_calories_description">Calories consommées aujourd’hui et ce qu’il reste</string>
+    <string name="widget_macros_title">Calories et macros</string>
+    <string name="widget_macros_description">Calories, protéines, glucides et lipides du jour</string>
+    <string name="widget_left">reste %1$s</string>
+    <string name="widget_over">%1$s en trop</string>
+    <string name="widget_protein">Protéines</string>
+    <string name="widget_carbs">Glucides</string>
+    <string name="widget_fat">Lipides</string>
+    <string name="widget_grams_of">%1$d / %2$d g</string>
     <string name="notif_workout_title">Séance · %1$s</string>
     <string name="notif_workout_title_plain">Séance</string>
     <string name="notif_workout_active">Active</string>

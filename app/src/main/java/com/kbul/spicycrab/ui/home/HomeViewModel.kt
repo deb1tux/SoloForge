@@ -20,6 +20,7 @@ import com.kbul.spicycrab.domain.nutrition.FoodRepository
 import com.kbul.spicycrab.domain.weight.WeightRepository
 import com.kbul.spicycrab.domain.workout.WorkoutRepository
 import com.kbul.spicycrab.domain.workout.effectiveTotalSeconds
+import com.kbul.spicycrab.domain.workout.workoutBonusKcal
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -144,7 +145,7 @@ class HomeViewModel @Inject constructor(
         val today = foods.filter { it.timestampEpoch >= startOfDay && it.timestampEpoch < endOfDay }
         val workoutsToday = workouts.filter { it.startEpoch >= startOfDay && it.startEpoch < endOfDay }
         val totalWorkoutSeconds = workoutsToday.sumOf { it.effectiveTotalSeconds(now) }
-        val bonus = (250.0 * totalWorkoutSeconds / 3600.0).toInt()
+        val bonus = workoutBonusKcal(totalWorkoutSeconds)
         val calendarDays = buildCalendarDays(
             month = month,
             selectedToday = todayDate,
@@ -261,7 +262,7 @@ internal fun buildCalendarDays(
         val end = date.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
         val dayWorkouts = workouts.filter { it.startEpoch >= start && it.startEpoch < end }
         val workoutSeconds = dayWorkouts.sumOf { it.effectiveTotalSeconds(now) }
-        val workoutBonus = (250.0 * workoutSeconds / 3600.0).toInt()
+        val workoutBonus = workoutBonusKcal(workoutSeconds)
 
         CalendarDaySummary(
             date = date,

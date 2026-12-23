@@ -24,6 +24,9 @@ interface FoodEntryDao {
     @Query("SELECT * FROM food_entries ORDER BY timestampEpoch DESC")
     fun observeAll(): Flow<List<FoodEntry>>
 
+    @Query("SELECT * FROM food_entries WHERE timestampEpoch >= :start AND timestampEpoch < :end")
+    suspend fun getBetween(start: Long, end: Long): List<FoodEntry>
+
     @Query("SELECT * FROM food_entries WHERE healthConnectId = :healthConnectId LIMIT 1")
     suspend fun getByHealthConnectId(healthConnectId: String): FoodEntry?
 

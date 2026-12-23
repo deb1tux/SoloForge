@@ -62,6 +62,9 @@ fun WorkoutSession.toActiveWorkoutState(nowMs: Long = System.currentTimeMillis()
 fun WorkoutSession.effectiveTotalSeconds(nowMs: Long): Long =
     toActiveWorkoutState(nowMs)?.activeSeconds(nowMs) ?: totalSeconds
 
+/** Calories a day's training adds to that day's budget. */
+fun workoutBonusKcal(seconds: Long): Int = (250.0 * seconds / 3600.0).toInt()
+
 fun reconcileActiveWorkoutState(
     memory: ActiveWorkoutState?,
     database: WorkoutSession?,

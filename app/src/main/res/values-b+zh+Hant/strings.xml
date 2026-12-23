@@ -297,6 +297,16 @@
     <string name="notif_fasting_title">斷食 · %1$s</string>
     <string name="notif_fasting_target">%1$s 達成目標</string>
     <string name="widget_fasting_description">斷食進度一目了然</string>
+    <string name="widget_calories_title">今日熱量</string>
+    <string name="widget_calories_description">今天已攝取的熱量和剩餘額度</string>
+    <string name="widget_macros_title">熱量與營養素</string>
+    <string name="widget_macros_description">今天的熱量、蛋白質、碳水和脂肪</string>
+    <string name="widget_left">剩餘 %1$s</string>
+    <string name="widget_over">超出 %1$s</string>
+    <string name="widget_protein">蛋白質</string>
+    <string name="widget_carbs">碳水</string>
+    <string name="widget_fat">脂肪</string>
+    <string name="widget_grams_of">%1$d / %2$d 克</string>
     <string name="notif_workout_title">訓練 · %1$s</string>
     <string name="notif_workout_title_plain">訓練</string>
     <string name="notif_workout_active">進行中</string>

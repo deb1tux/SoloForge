@@ -300,6 +300,16 @@
     <string name="notif_fasting_title">Oruç · %1$s</string>
     <string name="notif_fasting_target">Hedef %1$s</string>
     <string name="widget_fasting_description">Oruç ilerlemesi bir bakışta</string>
+    <string name="widget_calories_title">Bugünkü kalori</string>
+    <string name="widget_calories_description">Bugün alınan kalori ve kalan miktar</string>
+    <string name="widget_macros_title">Kalori ve makrolar</string>
+    <string name="widget_macros_description">Bugünün kalori, protein, karbonhidrat ve yağ değerleri</string>
+    <string name="widget_left">%1$s kaldı</string>
+    <string name="widget_over">%1$s fazla</string>
+    <string name="widget_protein">Protein</string>
+    <string name="widget_carbs">Karbonhidrat</string>
+    <string name="widget_fat">Yağ</string>
+    <string name="widget_grams_of">%1$d / %2$d g</string>
     <string name="notif_workout_title">Antrenman · %1$s</string>
     <string name="notif_workout_title_plain">Antrenman</string>
     <string name="notif_workout_active">Etkin</string>

@@ -27,8 +27,10 @@ const val KJ_PER_KCAL = 4.184
 /** A kcal amount in the user's unit, rounded for display. */
 @Composable
 @ReadOnlyComposable
-fun energyInt(kcal: Number): Int =
-    (if (LocalEnergyKj.current) kcal.toDouble() * KJ_PER_KCAL else kcal.toDouble()).roundToInt()
+fun energyInt(kcal: Number): Int = energyInt(kcal, LocalEnergyKj.current)
+
+fun energyInt(kcal: Number, kj: Boolean): Int =
+    (if (kj) kcal.toDouble() * KJ_PER_KCAL else kcal.toDouble()).roundToInt()
 
 @Composable
 @ReadOnlyComposable

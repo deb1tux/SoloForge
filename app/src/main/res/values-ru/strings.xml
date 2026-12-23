@@ -306,6 +306,16 @@
     <string name="notif_fasting_title">Голодание · %1$s</string>
     <string name="notif_fasting_target">Цель в %1$s</string>
     <string name="widget_fasting_description">Прогресс голодания с первого взгляда</string>
+    <string name="widget_calories_title">Калории за сегодня</string>
+    <string name="widget_calories_description">Съеденные за сегодня калории и остаток</string>
+    <string name="widget_macros_title">Калории и БЖУ</string>
+    <string name="widget_macros_description">Калории, белки, жиры и углеводы за сегодня</string>
+    <string name="widget_left">осталось %1$s</string>
+    <string name="widget_over">перебор %1$s</string>
+    <string name="widget_protein">Белки</string>
+    <string name="widget_carbs">Углеводы</string>
+    <string name="widget_fat">Жиры</string>
+    <string name="widget_grams_of">%1$d / %2$d г</string>
     <string name="notif_workout_title">Тренировка · %1$s</string>
     <string name="notif_workout_title_plain">Тренировка</string>
     <string name="notif_workout_active">Активна</string>

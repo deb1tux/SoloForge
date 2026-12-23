@@ -24,6 +24,9 @@ interface WorkoutSessionDao {
     @Query("SELECT * FROM workout_sessions ORDER BY startEpoch DESC")
     fun observeAll(): Flow<List<WorkoutSession>>
 
+    @Query("SELECT * FROM workout_sessions WHERE startEpoch >= :start AND startEpoch < :end")
+    suspend fun getBetween(start: Long, end: Long): List<WorkoutSession>
+
     @Query("SELECT * FROM workout_sessions WHERE endEpoch IS NULL ORDER BY startEpoch DESC LIMIT 1")
     fun observeActive(): Flow<WorkoutSession?>
 
