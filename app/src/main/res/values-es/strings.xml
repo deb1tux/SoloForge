@@ -331,6 +331,16 @@
     <string name="notif_fasting_title">Ayuno · %1$s</string>
     <string name="notif_fasting_target">Objetivo a las %1$s</string>
     <string name="widget_fasting_description">Tu progreso de ayuno de un vistazo</string>
+    <string name="widget_calories_title">Calorías de hoy</string>
+    <string name="widget_calories_description">Calorías consumidas hoy y las que quedan</string>
+    <string name="widget_macros_title">Calorías y macros</string>
+    <string name="widget_macros_description">Calorías, proteínas, carbohidratos y grasas de hoy</string>
+    <string name="widget_left">quedan %1$s</string>
+    <string name="widget_over">%1$s de más</string>
+    <string name="widget_protein">Proteínas</string>
+    <string name="widget_carbs">Carbohidratos</string>
+    <string name="widget_fat">Grasas</string>
+    <string name="widget_grams_of">%1$d / %2$d g</string>
     <string name="notif_workout_title">Ejercicio · %1$s</string>
     <string name="notif_workout_title_plain">Ejercicio</string>
     <string name="notif_workout_active">Activo</string>
