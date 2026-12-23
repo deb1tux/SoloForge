@@ -119,6 +119,10 @@ custom          <user-supplied id>              -> no retry, no measured labels
                  blank = OpenRouter; the API key becomes optional)
 ```
 
+**Standing user instructions** (Settings → AI analysis, e.g. "assume German portion sizes") are
+appended to the system prompt by `VisionPrompts.system`. Blank leaves the request byte-identical,
+which is what the eval numbers were measured on; `VisionPrompts.SYSTEM` itself stays untouched.
+
 **There is still no automatic escalation.** One request per analysis; a second model is reached
 only by an explicit user tap, and the button is hidden entirely for rows with no escalation
 target rather than offering a sideways move. Stored preferences use stable tokens

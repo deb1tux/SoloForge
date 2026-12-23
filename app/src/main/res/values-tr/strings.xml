@@ -344,6 +344,9 @@
     <string name="settings_ai_model_open_note">Açık ağırlıklı model, OpenRouter üzerinden</string>
     <string name="settings_ai_model_proprietary_note">Tescilli model, OpenRouter üzerinden</string>
     <string name="settings_ai_model_measured_note">Değerler uygulamanın kendi test setinden gelir ve her sürümde yeniden ölçülür.</string>
+    <string name="settings_ai_instructions_label">Talimatlarınız</string>
+    <string name="settings_ai_instructions_example">ör. Almanya\'da yaşıyorum: Alman porsiyonlarını ve malzemelerini esas al.</string>
+    <string name="settings_ai_instructions_hint">Her analizle birlikte gönderilir.</string>
     <string name="settings_ai_model_custom_field">Model kimliği</string>
     <string name="settings_ai_endpoint_field">API uç noktası (isteğe bağlı)</string>
     <string name="settings_ai_endpoint_hint">Ollama veya LM Studio gibi OpenAI uyumlu herhangi bir sunucu. Boş bırakılırsa OpenRouter kullanılır. Fotoğraflarınız bu adrese gider.</string>

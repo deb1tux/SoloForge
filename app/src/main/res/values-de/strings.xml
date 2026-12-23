@@ -344,6 +344,9 @@
     <string name="settings_ai_model_open_note">Open-Weight-Modell, über OpenRouter</string>
     <string name="settings_ai_model_proprietary_note">Proprietäres Modell, über OpenRouter</string>
     <string name="settings_ai_model_measured_note">Die Werte stammen aus dem eigenen Testsatz dieser App und werden bei jeder Version neu gemessen.</string>
+    <string name="settings_ai_instructions_label">Eigene Anweisungen</string>
+    <string name="settings_ai_instructions_example">z. B. Ich bin in Deutschland, rechne mit deutschen Portionsgrößen und Zutaten.</string>
+    <string name="settings_ai_instructions_hint">Wird bei jeder Analyse mitgeschickt.</string>
     <string name="settings_ai_model_custom_field">Modell-ID</string>
     <string name="settings_ai_endpoint_field">API-Endpunkt (optional)</string>
     <string name="settings_ai_endpoint_hint">Jeder OpenAI-kompatible Server, etwa Ollama oder LM Studio. Leer bedeutet OpenRouter. Deine Fotos gehen dann an diese Adresse.</string>

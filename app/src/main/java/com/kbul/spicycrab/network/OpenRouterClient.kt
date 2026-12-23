@@ -66,6 +66,7 @@ class OpenRouterClient internal constructor(engine: HttpClientEngine) {
         imageBase64Jpeg: String?,
         userComment: String,
         endpoint: String? = null,
+        instructions: String = "",
     ): Result<NutritionEstimateDto> = runCatching {
         val url = if (endpoint == null) ENDPOINT else {
             require(AnalysisEndpoint.isAllowed(endpoint)) { "Endpoint not allowed: $endpoint" }
@@ -73,7 +74,7 @@ class OpenRouterClient internal constructor(engine: HttpClientEngine) {
         }
         val systemMsg = ChatMessage(
             role = "system",
-            content = JsonPrimitive(VisionPrompts.SYSTEM),
+            content = JsonPrimitive(VisionPrompts.system(instructions)),
         )
 
         val userParts = buildJsonArray {

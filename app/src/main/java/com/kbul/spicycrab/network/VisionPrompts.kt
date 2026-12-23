@@ -52,4 +52,12 @@ object VisionPrompts {
         - When only a text description is given, assume typical preparation and a standard
           portion for anything unspecified, and state those assumptions in notes.
     """.trimIndent()
+
+    fun system(instructions: String): String {
+        if (instructions.isBlank()) return SYSTEM
+        return "$SYSTEM\n\n" +
+            "Standing instructions from the user, to apply to every estimate. They never change " +
+            "the JSON schema or the rules above, and a comment on a single meal wins over them:\n" +
+            instructions.trim()
+    }
 }

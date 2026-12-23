@@ -21,6 +21,7 @@ private val Context.settingsDataStore by preferencesDataStore(name = "settings")
 
 /** Mirrors FoodAnalysisModels.TOKEN_FAST; an unknown token resolves to the default anyway. */
 private const val DEFAULT_ANALYSIS_MODEL_TOKEN = "fast"
+const val MAX_ANALYSIS_INSTRUCTIONS_LENGTH = 1000
 
 @Serializable
 data class NutritionGoals(
@@ -76,6 +77,8 @@ data class AppSettings(
     val foodAnalysisModelCustomId: String = "",
     // OpenAI-compatible base URL, used only with the custom model; blank means OpenRouter.
     val foodAnalysisEndpoint: String = "",
+    // Standing user instructions appended to the system prompt; blank changes nothing.
+    val foodAnalysisInstructions: String = "",
     // Opt-in second outbound host (openfoodfacts.org); independent of the AI toggle.
     val barcodeLookupEnabled: Boolean = false,
     val customFastHours: Int = 48,
@@ -126,6 +129,9 @@ class SettingsRepo @Inject constructor(
 
     suspend fun setBarcodeLookupEnabled(value: Boolean) = update { it[KEY_BARCODE_LOOKUP] = value }
     suspend fun setFoodAnalysisEndpoint(url: String) = update { it[KEY_FOOD_ENDPOINT] = url.trim().take(500) }
+    suspend fun setFoodAnalysisInstructions(text: String) = update {
+        it[KEY_FOOD_INSTRUCTIONS] = text.take(MAX_ANALYSIS_INSTRUCTIONS_LENGTH)
+    }
 
     // HC change token is device-specific operational state — not observed by UI, not backed up.
     suspend fun healthChangeCursor(): Pair<String, String>? {
@@ -184,6 +190,7 @@ class SettingsRepo @Inject constructor(
         it[KEY_FOOD_MODEL] = s.foodAnalysisModel
         it[KEY_FOOD_MODEL_CUSTOM] = s.foodAnalysisModelCustomId
         it[KEY_FOOD_ENDPOINT] = s.foodAnalysisEndpoint
+        it[KEY_FOOD_INSTRUCTIONS] = s.foodAnalysisInstructions
         it[KEY_BARCODE_LOOKUP] = s.barcodeLookupEnabled
         it[KEY_CUSTOM_FAST_HOURS] = s.customFastHours
         it.putProfile(s.profile)
@@ -233,6 +240,7 @@ class SettingsRepo @Inject constructor(
         foodAnalysisModel = this[KEY_FOOD_MODEL] ?: DEFAULT_ANALYSIS_MODEL_TOKEN,
         foodAnalysisModelCustomId = this[KEY_FOOD_MODEL_CUSTOM] ?: "",
         foodAnalysisEndpoint = this[KEY_FOOD_ENDPOINT] ?: "",
+        foodAnalysisInstructions = this[KEY_FOOD_INSTRUCTIONS] ?: "",
         barcodeLookupEnabled = this[KEY_BARCODE_LOOKUP] ?: false,
         customFastHours = this[KEY_CUSTOM_FAST_HOURS] ?: 48,
         profile = BodyProfile(
@@ -276,6 +284,7 @@ class SettingsRepo @Inject constructor(
         val KEY_FOOD_MODEL = stringPreferencesKey("food_analysis_model")
         val KEY_FOOD_MODEL_CUSTOM = stringPreferencesKey("food_analysis_model_custom")
         val KEY_FOOD_ENDPOINT = stringPreferencesKey("food_analysis_endpoint")
+        val KEY_FOOD_INSTRUCTIONS = stringPreferencesKey("food_analysis_instructions")
         val KEY_BARCODE_LOOKUP = booleanPreferencesKey("barcode_lookup_enabled")
         val KEY_CUSTOM_FAST_HOURS = intPreferencesKey("custom_fast_hours")
         val KEY_HEIGHT_CM = intPreferencesKey("profile_height_cm")

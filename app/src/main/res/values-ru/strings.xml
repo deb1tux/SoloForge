@@ -352,6 +352,9 @@
     <string name="settings_ai_model_open_note">Модель с открытыми весами, через OpenRouter</string>
     <string name="settings_ai_model_proprietary_note">Проприетарная модель, через OpenRouter</string>
     <string name="settings_ai_model_measured_note">Цифры получены на собственном наборе тестов приложения и перепроверяются в каждом выпуске.</string>
+    <string name="settings_ai_instructions_label">Ваши инструкции</string>
+    <string name="settings_ai_instructions_example">напр.: Я в Германии, учитывай немецкие размеры порций и продукты.</string>
+    <string name="settings_ai_instructions_hint">Отправляются с каждым анализом.</string>
     <string name="settings_ai_model_custom_field">Идентификатор модели</string>
     <string name="settings_ai_endpoint_field">Адрес API (необязательно)</string>
     <string name="settings_ai_endpoint_hint">Любой OpenAI-совместимый сервер, например Ollama или LM Studio. Пусто — OpenRouter. Фото будут отправляться на этот адрес.</string>

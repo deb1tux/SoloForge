@@ -38,6 +38,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalUriHandler
@@ -68,6 +69,7 @@ import com.kbul.spicycrab.ui.common.energyInt
 import com.kbul.spicycrab.ui.common.energyUnit
 import com.kbul.spicycrab.data.backup.AutoBackupStatus
 import com.kbul.spicycrab.data.prefs.AppSettings
+import com.kbul.spicycrab.data.prefs.MAX_ANALYSIS_INSTRUCTIONS_LENGTH
 import com.kbul.spicycrab.data.prefs.NutritionGoals
 import com.kbul.spicycrab.domain.fasting.FastingMode
 import com.kbul.spicycrab.ui.fasting.FastingModeChips
@@ -162,6 +164,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                     endpoint = s.foodAnalysisEndpoint,
                     onEndpointChange = viewModel::setFoodAnalysisEndpoint,
                 )
+                AiInstructionsField(s.foodAnalysisInstructions, viewModel::setFoodAnalysisInstructions)
             } else {
                 Text(
                     stringResource(R.string.settings_ai_off_desc),
@@ -402,6 +405,27 @@ private fun ApiKeyField(hasKey: Boolean, onSet: (String) -> Unit, onClear: () ->
             ) { Text(stringResource(R.string.common_clear)) }
         }
     }
+}
+
+@Composable
+private fun AiInstructionsField(saved: String, onChange: (String) -> Unit) {
+    // A local draft: echoing every keystroke through DataStore makes the cursor jump.
+    var draft by remember { mutableStateOf(saved) }
+    var focused by remember { mutableStateOf(false) }
+    // A restored backup changes the saved value from outside.
+    LaunchedEffect(saved) { if (!focused) draft = saved }
+    OutlinedTextField(
+        value = draft,
+        onValueChange = {
+            draft = it.take(MAX_ANALYSIS_INSTRUCTIONS_LENGTH)
+            onChange(draft)
+        },
+        label = { Text(stringResource(R.string.settings_ai_instructions_label)) },
+        placeholder = { Text(stringResource(R.string.settings_ai_instructions_example)) },
+        supportingText = { Text(stringResource(R.string.settings_ai_instructions_hint)) },
+        minLines = 3,
+        modifier = Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused },
+    )
 }
 
 @Composable
