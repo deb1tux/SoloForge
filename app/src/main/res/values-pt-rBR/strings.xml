@@ -303,7 +303,9 @@
     <string name="notif_fasting_title">Jejum · %1$s</string>
     <string name="notif_fasting_target">Meta às %1$s</string>
     <string name="widget_fasting_description">Progresso do jejum num relance</string>
-    <string name="widget_calories_title">Calorias de hoje</string>
+    <string name="widget_ring_title">Anel de calorias</string>
+    <string name="widget_left_title">Calorias restantes</string>
+    <string name="widget_fill_title">Barra de calorias</string>
     <string name="widget_calories_description">Calorias consumidas hoje e quanto ainda resta</string>
     <string name="widget_macros_title">Calorias e macros</string>
     <string name="widget_macros_description">Calorias, proteínas, carboidratos e gorduras de hoje</string>

@@ -302,7 +302,9 @@
     <string name="notif_fasting_title">Fasting · %1$s</string>
     <string name="notif_fasting_target">Goal at %1$s</string>
     <string name="widget_fasting_description">Fasting progress at a glance</string>
-    <string name="widget_calories_title">Calories today</string>
+    <string name="widget_ring_title">Calorie ring</string>
+    <string name="widget_left_title">Calories left</string>
+    <string name="widget_fill_title">Calorie bar</string>
     <string name="widget_calories_description">Calories eaten today and what is left</string>
     <string name="widget_macros_title">Calories and macros</string>
     <string name="widget_macros_description">Calories, protein, carbs and fat for today</string>

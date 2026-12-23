@@ -6,7 +6,6 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.os.Bundle
 import android.view.View
 import android.widget.RemoteViews
 import com.kbul.spicycrab.MainActivity
@@ -34,9 +33,17 @@ import java.time.ZoneId
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Today's calories as a ring. */
+/** Calories eaten today next to a ring. */
 @AndroidEntryPoint
-class CaloriesWidget : NutritionWidget()
+class CaloriesRingWidget : NutritionWidget()
+
+/** What is left of today's calories, large. */
+@AndroidEntryPoint
+class CaloriesLeftWidget : NutritionWidget()
+
+/** Calories eaten today on a card that fills up. */
+@AndroidEntryPoint
+class CaloriesFillWidget : NutritionWidget()
 
 /** Today's calories and macros as bars. */
 @AndroidEntryPoint
@@ -50,12 +57,7 @@ abstract class NutritionWidget : AppWidgetProvider() {
 
     @Inject lateinit var widgets: NutritionWidgets
 
-    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = refresh()
-
-    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) =
-        refresh()
-
-    private fun refresh() {
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
@@ -90,9 +92,9 @@ class NutritionWidgets @Inject constructor(
     suspend fun refresh() = mutex.withLock {
         // Null on devices without home-screen widgets.
         val manager: AppWidgetManager = AppWidgetManager.getInstance(context) ?: return@withLock
-        val calorieIds = manager.getAppWidgetIds(ComponentName(context, CaloriesWidget::class.java))
-        val macroIds = manager.getAppWidgetIds(ComponentName(context, MacrosWidget::class.java))
-        if (calorieIds.isEmpty() && macroIds.isEmpty()) return@withLock
+        val placed = RENDERERS.mapKeys { (widget, _) -> manager.getAppWidgetIds(ComponentName(context, widget)) }
+            .filterKeys { it.isNotEmpty() }
+        if (placed.isEmpty()) return@withLock
 
         val now = System.currentTimeMillis()
         val (start, end) = dayBounds(now, ZoneId.systemDefault())
@@ -101,35 +103,51 @@ class NutritionWidgets @Inject constructor(
             foodDao.getBetween(start, end), workoutDao.getBetween(start, end), current.goals, now,
         )
 
-        calorieIds.forEach { id ->
-            manager.updateAppWidget(id, caloriesViews(context, today, current.energyUnitKj, manager.getAppWidgetOptions(id)))
-        }
-        if (macroIds.isNotEmpty()) {
-            manager.updateAppWidget(macroIds, macrosViews(context, today, current.energyUnitKj))
-        }
+        placed.forEach { (ids, render) -> manager.updateAppWidget(ids, render(context, today, current.energyUnitKj)) }
+    }
+
+    private companion object {
+        val RENDERERS = mapOf(
+            CaloriesRingWidget::class.java to ::ringViews,
+            CaloriesLeftWidget::class.java to ::leftViews,
+            CaloriesFillWidget::class.java to ::fillViews,
+            MacrosWidget::class.java to ::macrosViews,
+        )
     }
 }
 
-/** The launcher picks between the two orientations; each gets the ring that fits its cell. */
-internal fun caloriesViews(context: Context, today: NutritionToday, kj: Boolean, options: Bundle): RemoteViews {
-    fun views(widthKey: String, heightKey: String): RemoteViews {
-        val fits = options.getInt(widthKey) >= LARGE_RING_MIN_WIDTH_DP && options.getInt(heightKey) >= LARGE_RING_MIN_HEIGHT_DP
-        return RemoteViews(context.packageName, if (fits) R.layout.widget_calories else R.layout.widget_calories_small).apply {
-            bindEnergy(context, today, kj)
-            setTextViewText(R.id.widget_energy, formatNumber(context, energyInt(today.kcal, kj)))
-            setTextViewText(R.id.widget_unit, energyUnit(context, kj))
-        }
+internal fun ringViews(context: Context, today: NutritionToday, kj: Boolean): RemoteViews =
+    RemoteViews(context.packageName, R.layout.widget_calories_ring).apply {
+        bindCommon(context, today, kj)
+        setTextViewText(R.id.widget_energy, formatNumber(context, energyInt(today.kcal, kj)))
+        // Never 0: a cached ring can carry the last fill in its layers, and setting an unchanged 0 would not clear it.
+        val level = progress(today.kcal, today.kcalBudget) * MAX_IMAGE_LEVEL / PROGRESS_MAX
+        setInt(R.id.widget_ring, "setImageLevel", level.coerceAtLeast(1))
+        val percent = NumberFormat.getPercentInstance(context.resources.configuration.locales[0])
+        setTextViewText(R.id.widget_percent, if (today.kcalBudget > 0) percent.format(today.kcal / today.kcalBudget) else "")
     }
-    return RemoteViews(
-        views(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT),
-        views(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT),
-    )
-}
+
+internal fun leftViews(context: Context, today: NutritionToday, kj: Boolean): RemoteViews =
+    RemoteViews(context.packageName, R.layout.widget_calories_left).apply {
+        bindCommon(context, today, kj)
+        bindEnergyBar(today)
+        val eaten = formatNumber(context, energyInt(today.kcal, kj))
+        val goal = formatNumber(context, energyInt(today.kcalBudget, kj))
+        setTextViewText(R.id.widget_energy, "$eaten / $goal ${energyUnit(context, kj)}")
+    }
+
+internal fun fillViews(context: Context, today: NutritionToday, kj: Boolean): RemoteViews =
+    RemoteViews(context.packageName, R.layout.widget_calories_fill).apply {
+        bindCommon(context, today, kj)
+        bindEnergyBar(today)
+        setTextViewText(R.id.widget_energy, energyWithUnit(context, today, kj))
+    }
 
 internal fun macrosViews(context: Context, today: NutritionToday, kj: Boolean): RemoteViews =
     RemoteViews(context.packageName, R.layout.widget_macros).apply {
-        bindEnergy(context, today, kj)
-        setTextViewText(R.id.widget_energy, "${formatNumber(context, energyInt(today.kcal, kj))} ${energyUnit(context, kj)}")
+        bindCommon(context, today, kj)
+        bindEnergyBar(today)
+        setTextViewText(R.id.widget_energy, energyWithUnit(context, today, kj))
         // The launcher resolves the layout's own strings in the system language, not the app's.
         fun macro(labelId: Int, label: Int, textId: Int, barId: Int, grams: Double, goal: Int) {
             setTextViewText(labelId, context.getString(label))
@@ -150,8 +168,11 @@ internal fun macrosViews(context: Context, today: NutritionToday, kj: Boolean): 
         )
     }
 
-private fun RemoteViews.bindEnergy(context: Context, today: NutritionToday, kj: Boolean) {
+private fun RemoteViews.bindEnergyBar(today: NutritionToday) =
     setProgressBar(R.id.widget_energy_bar, PROGRESS_MAX, progress(today.kcal, today.kcalBudget), false)
+
+/** The amount left and the tap target, which every nutrition widget has. */
+private fun RemoteViews.bindCommon(context: Context, today: NutritionToday, kj: Boolean) {
     // From the rounded numbers, so eaten and left always add up to the goal the app shows.
     val left = energyInt(today.kcalBudget, kj) - energyInt(today.kcal, kj)
     setTextViewText(
@@ -169,15 +190,17 @@ private fun RemoteViews.bindEnergy(context: Context, today: NutritionToday, kj: 
     )
 }
 
-internal fun progress(current: Double, goal: Int): Int =
+private fun progress(current: Double, goal: Int): Int =
     if (goal <= 0) 0 else (current / goal * PROGRESS_MAX).toInt().coerceIn(0, PROGRESS_MAX)
 
 private fun formatNumber(context: Context, value: Int): String =
     NumberFormat.getIntegerInstance(context.resources.configuration.locales[0]).format(value)
 
+private fun energyWithUnit(context: Context, today: NutritionToday, kj: Boolean): String =
+    "${formatNumber(context, energyInt(today.kcal, kj))} ${energyUnit(context, kj)}"
+
 private fun energyUnit(context: Context, kj: Boolean): String =
     context.getString(if (kj) R.string.unit_kj else R.string.unit_kcal)
 
-internal const val PROGRESS_MAX = 1000
-private const val LARGE_RING_MIN_WIDTH_DP = 124
-private const val LARGE_RING_MIN_HEIGHT_DP = 148
+private const val PROGRESS_MAX = 1000
+private const val MAX_IMAGE_LEVEL = 10_000

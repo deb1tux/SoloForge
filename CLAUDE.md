@@ -13,7 +13,7 @@ A **local-first Android fitness app**. No backend, no auth, no analytics, no clo
 4. **Workout timer** — simple, interval, and exercise/rest timers with local workout logging and dashboard calorie bonus. Active phase, pause state, and accumulated exercise/rest time persist in Room across process or service death.
 5. **Body profile + goal calculator** — optional onboarding page after the trust intro, also in Settings → Body profile: height, sex (incl. "prefer not to say" = formula midpoint), birth year, activity, goal weight, pace. Every field is optional and the UI must say so; skipped fields fall back to defaults in `GoalCalculator` (Mifflin–St Jeor, calorie floor, no deficit under 18). Stored in DataStore (`BodyProfile`), backed up with settings.
 6. **Home dashboard** — at-a-glance tiles for fasting, today's nutrition vs. goals, weight, workout time, and streak.
-7. **Home-screen widgets** — fasting progress, today's calories (ring), and calories plus macros (bars). Classic `RemoteViews`, no widget library. `NutritionWidgets` repaints the two nutrition widgets whenever food, workouts or settings change; colours live in `widget_colors.xml` because the launcher, not the app theme, renders them.
+7. **Home-screen widgets** — fasting progress, today's calories in three 2×1 styles (ring, amount left, filling card), and calories plus macros (4×2). Classic `RemoteViews`, no widget library. `NutritionWidgets` repaints the nutrition widgets whenever food, workouts or settings change; colours live in `widget_colors.xml` because the launcher, not the app theme, renders them.
 8. **FOSS/privacy branding** — first-run intro and Settings/About emphasize GPL-3.0, no backend, no accounts, no analytics, and local-first data ownership without adding persistent dashboard clutter.
 
 ## Tech stack
@@ -53,7 +53,7 @@ app/src/main/java/com/kbul/spicycrab/
 │   ├── nutrition/                  // FoodRepository (analysis chain), NutritionEstimate, ImageUtils
 │   ├── weight/                     // WeightRepository (kg/lb conversion)
 │   └── workout/                    // WorkoutRepository, modes, state holder
-├── widget/                         // Home-screen widgets: fasting, calories, calories + macros
+├── widget/                         // Home-screen widgets: fasting, calories (three styles), calories + macros
 ├── notifications/                  // Channels, fasting/workout foreground services, ReminderScheduler, reminder + weigh-in workers
 ├── network/
 │   ├── OpenRouterClient.kt         // One chat-completions call; image part optional (text-only mode)

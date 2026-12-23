@@ -300,7 +300,9 @@
     <string name="notif_fasting_title">Ayuno · %1$s</string>
     <string name="notif_fasting_target">Objetivo a las %1$s</string>
     <string name="widget_fasting_description">Tu progreso de ayuno de un vistazo</string>
-    <string name="widget_calories_title">Calorías de hoy</string>
+    <string name="widget_ring_title">Anillo de calorías</string>
+    <string name="widget_left_title">Calorías restantes</string>
+    <string name="widget_fill_title">Barra de calorías</string>
     <string name="widget_calories_description">Calorías consumidas hoy y las que quedan</string>
     <string name="widget_macros_title">Calorías y macros</string>
     <string name="widget_macros_description">Calorías, proteínas, carbohidratos y grasas de hoy</string>
