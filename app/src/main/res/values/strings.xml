@@ -359,6 +359,9 @@
     <string name="settings_ai_model_open_note">Open-weight model, via OpenRouter</string>
     <string name="settings_ai_model_proprietary_note">Proprietary model, via OpenRouter</string>
     <string name="settings_ai_model_measured_note">Figures come from this app\'s own test set, re-measured each release.</string>
+    <string name="settings_ai_instructions_label">Your instructions</string>
+    <string name="settings_ai_instructions_example">e.g. I live in Germany: assume German portion sizes and ingredients.</string>
+    <string name="settings_ai_instructions_hint">Sent along with every analysis.</string>
     <string name="settings_ai_model_custom_field">Model id</string>
     <string name="settings_ai_endpoint_field">API endpoint (optional)</string>
     <string name="settings_ai_endpoint_hint">Any OpenAI-compatible server, such as Ollama or LM Studio. Empty means OpenRouter. Your photos go to this address instead.</string>

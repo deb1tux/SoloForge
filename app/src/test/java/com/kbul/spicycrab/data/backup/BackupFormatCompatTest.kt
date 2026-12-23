@@ -27,6 +27,7 @@ class BackupFormatCompatTest {
         assertEquals(false, b.settings.weightUnitKg)
         assertEquals(true, b.settings.weighInEnabled)
         assertNull(b.settings.exportFolderUri)
+        assertEquals("", b.settings.foodAnalysisInstructions)
 
         assertEquals(2, b.fasts.size)
         val active = b.fasts.single { it.endEpoch == null }

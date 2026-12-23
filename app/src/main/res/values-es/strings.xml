@@ -358,6 +358,9 @@
     <string name="settings_ai_model_open_note">Modelo de pesos abiertos, vía OpenRouter</string>
     <string name="settings_ai_model_proprietary_note">Modelo propietario, vía OpenRouter</string>
     <string name="settings_ai_model_measured_note">Las cifras provienen del conjunto de pruebas propio de la app y se vuelven a medir en cada versión.</string>
+    <string name="settings_ai_instructions_label">Tus instrucciones</string>
+    <string name="settings_ai_instructions_example">p. ej. Vivo en Alemania: usa raciones e ingredientes alemanes.</string>
+    <string name="settings_ai_instructions_hint">Se envían con cada análisis.</string>
     <string name="settings_ai_model_custom_field">ID del modelo</string>
     <string name="settings_ai_endpoint_field">Endpoint de la API (opcional)</string>
     <string name="settings_ai_endpoint_hint">Cualquier servidor compatible con OpenAI, como Ollama o LM Studio. Vacío significa OpenRouter. Tus fotos irán a esta dirección.</string>

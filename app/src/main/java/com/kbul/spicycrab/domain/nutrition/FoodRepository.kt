@@ -194,7 +194,7 @@ class FoodRepository @Inject constructor(
             return Result.failure(IllegalStateException(context.getString(R.string.error_no_api_key)))
         }
 
-        val result = runCatching { analyzeWithModel(key, model, base64, comment, endpoint) }
+        val result = runCatching { analyzeWithModel(key, model, base64, comment, endpoint, s.foodAnalysisInstructions) }
         result.exceptionOrNull()?.let { if (it is CancellationException) throw it }
         return result
     }
@@ -325,10 +325,11 @@ class FoodRepository @Inject constructor(
         base64: String?,
         comment: String,
         endpoint: String?,
+        instructions: String,
     ): NutritionEstimate =
         if (!settings.current().aiFeaturesEnabled) {
             throw IllegalStateException(context.getString(R.string.error_ai_disabled))
-        } else client.analyzeFood(key, model, base64, comment, endpoint).getOrThrow().let { dto ->
+        } else client.analyzeFood(key, model, base64, comment, endpoint, instructions).getOrThrow().let { dto ->
             NutritionEstimate(
                 itemName = dto.itemName,
                 grams = dto.estimatedGrams,

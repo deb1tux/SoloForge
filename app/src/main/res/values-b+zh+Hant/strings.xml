@@ -353,6 +353,9 @@
     <string name="settings_ai_model_open_note">開放權重模型，透過 OpenRouter 使用</string>
     <string name="settings_ai_model_proprietary_note">專有模型，透過 OpenRouter 使用</string>
     <string name="settings_ai_model_measured_note">這些數據來自本應用程式自己的測試集，每次發布時重新測量。</string>
+    <string name="settings_ai_instructions_label">自訂說明</string>
+    <string name="settings_ai_instructions_example">例如：我在德國，請依德國的份量和食材估算。</string>
+    <string name="settings_ai_instructions_hint">每次分析都會一併傳送。</string>
     <string name="settings_ai_model_custom_field">模型 ID</string>
     <string name="settings_ai_endpoint_field">API 端點（選填）</string>
     <string name="settings_ai_endpoint_hint">任何相容 OpenAI 的伺服器，例如 Ollama 或 LM Studio。留空即使用 OpenRouter。照片將傳送到此位址。</string>

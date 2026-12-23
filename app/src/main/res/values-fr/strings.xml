@@ -361,6 +361,9 @@
     <string name="settings_ai_model_open_note">Modèle à poids ouverts, via OpenRouter</string>
     <string name="settings_ai_model_proprietary_note">Modèle propriétaire, via OpenRouter</string>
     <string name="settings_ai_model_measured_note">Les chiffres proviennent du jeu de tests de l\'application, remesurés à chaque version.</string>
+    <string name="settings_ai_instructions_label">Vos instructions</string>
+    <string name="settings_ai_instructions_example">p. ex. J\'habite en Allemagne : utilise les portions et ingrédients allemands.</string>
+    <string name="settings_ai_instructions_hint">Envoyées avec chaque analyse.</string>
     <string name="settings_ai_model_custom_field">Identifiant du modèle</string>
     <string name="settings_ai_endpoint_field">Point d’accès de l’API (facultatif)</string>
     <string name="settings_ai_endpoint_hint">Tout serveur compatible OpenAI, comme Ollama ou LM Studio. Vide signifie OpenRouter. Vos photos sont alors envoyées à cette adresse.</string>

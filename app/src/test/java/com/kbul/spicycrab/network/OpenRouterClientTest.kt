@@ -187,4 +187,22 @@ class OpenRouterClientTest {
         assertTrue(body().contains("image_url"))
         assertTrue(body().contains("data:image/jpeg;base64,QUJD"))
     }
+
+    @Test
+    fun blankInstructionsLeaveTheRequestUntouched() = runBlocking {
+        // The eval numbers in Settings were measured on exactly this request.
+        val (client, body) = capturingClient()
+        client.analyzeFood("key", "model", null, "salmon").getOrThrow()
+        val without = body()
+        client.analyzeFood("key", "model", null, "salmon", instructions = "  \n ").getOrThrow()
+        assertEquals(without, body())
+    }
+
+    @Test
+    fun instructionsAreAppendedToTheSystemPrompt() = runBlocking {
+        val (client, body) = capturingClient()
+        client.analyzeFood("key", "model", null, "salmon", instructions = "Assume German portions.").getOrThrow()
+        assertTrue(body().indexOf("Assume German portions.") > body().indexOf("You are a precise nutrition estimator"))
+        assertTrue(body().indexOf("Assume German portions.") < body().indexOf("\"role\":\"user\""))
+    }
 }
