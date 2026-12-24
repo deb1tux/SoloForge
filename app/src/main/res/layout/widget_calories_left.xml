@@ -48,4 +48,30 @@
         android:minHeight="0dp"
         android:progress="620"
         android:progressDrawable="@drawable/widget_bar_energy" />
+
+    <ProgressBar
+        android:id="@+id/widget_energy_bar_near"
+        style="@android:style/Widget.Material.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="9dp"
+        android:layout_marginTop="2dp"
+        android:max="1000"
+        android:visibility="gone"
+        android:maxHeight="2000dp"
+        android:minHeight="0dp"
+        android:progress="620"
+        android:progressDrawable="@drawable/widget_bar_energy_near" />
+
+    <ProgressBar
+        android:id="@+id/widget_energy_bar_over"
+        style="@android:style/Widget.Material.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="9dp"
+        android:layout_marginTop="2dp"
+        android:max="1000"
+        android:visibility="gone"
+        android:maxHeight="2000dp"
+        android:minHeight="0dp"
+        android:progress="620"
+        android:progressDrawable="@drawable/widget_bar_energy_over" />
 </LinearLayout>

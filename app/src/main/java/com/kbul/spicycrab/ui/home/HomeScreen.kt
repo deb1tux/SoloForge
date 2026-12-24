@@ -57,6 +57,8 @@ import com.kbul.spicycrab.data.db.entities.FoodEntry
 import com.kbul.spicycrab.data.db.entities.WeightEntry
 import com.kbul.spicycrab.data.prefs.NutritionGoals
 import com.kbul.spicycrab.domain.fasting.FastingMode
+import com.kbul.spicycrab.domain.nutrition.GoalStatus
+import com.kbul.spicycrab.domain.nutrition.goalStatus
 import com.kbul.spicycrab.domain.workout.WorkoutMode
 import com.kbul.spicycrab.data.prefs.BodyProfile
 import com.kbul.spicycrab.ui.common.formatHms
@@ -729,13 +731,10 @@ private fun WorkoutTile(todaySeconds: Long, onClick: () -> Unit) {
 }
 
 @Composable
-private fun goalColor(current: Double, goal: Double): Color {
-    val ratio = if (goal <= 0) 0.0 else current / goal
-    return when {
-        ratio >= 1.0 -> GoalOver
-        ratio >= 0.9 -> GoalNear
-        else -> GoalUnder
-    }
+private fun goalColor(current: Double, goal: Double): Color = when (goalStatus(current, goal)) {
+    GoalStatus.OVER -> GoalOver
+    GoalStatus.NEAR -> GoalNear
+    GoalStatus.UNDER -> GoalUnder
 }
 
 private fun isInEatingWindow(session: com.kbul.spicycrab.data.db.entities.FastSession, now: Long): Boolean {
