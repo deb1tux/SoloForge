@@ -14,8 +14,10 @@ import com.kbul.spicycrab.data.db.AppDatabase
 import com.kbul.spicycrab.data.db.dao.FoodEntryDao
 import com.kbul.spicycrab.data.db.dao.WorkoutSessionDao
 import com.kbul.spicycrab.data.prefs.SettingsRepo
+import com.kbul.spicycrab.domain.nutrition.GoalStatus
 import com.kbul.spicycrab.domain.nutrition.NutritionToday
 import com.kbul.spicycrab.domain.nutrition.dayBounds
+import com.kbul.spicycrab.domain.nutrition.goalStatus
 import com.kbul.spicycrab.domain.nutrition.nutritionToday
 import com.kbul.spicycrab.ui.common.energyInt
 import dagger.hilt.android.AndroidEntryPoint
@@ -121,6 +123,12 @@ internal fun ringViews(context: Context, today: NutritionToday, kj: Boolean): Re
         bindCommon(context, today, kj)
         setTextViewText(R.id.widget_energy, formatNumber(context, energyInt(today.kcal, kj)))
         setTextViewText(R.id.widget_unit, energyUnit(context, kj))
+        val ring = when (goalStatus(today.kcal, today.kcalBudget.toDouble())) {
+            GoalStatus.UNDER -> R.drawable.widget_ring
+            GoalStatus.NEAR -> R.drawable.widget_ring_near
+            GoalStatus.OVER -> R.drawable.widget_ring_over
+        }
+        setImageViewResource(R.id.widget_ring, ring)
         // Never 0: a cached ring can carry the last fill in its layers, and setting an unchanged 0 would not clear it.
         val level = progress(today.kcal, today.kcalBudget) * MAX_IMAGE_LEVEL / PROGRESS_MAX
         setInt(R.id.widget_ring, "setImageLevel", level.coerceAtLeast(1))
@@ -169,8 +177,14 @@ internal fun macrosViews(context: Context, today: NutritionToday, kj: Boolean): 
         )
     }
 
-private fun RemoteViews.bindEnergyBar(today: NutritionToday) =
-    setProgressBar(R.id.widget_energy_bar, PROGRESS_MAX, progress(today.kcal, today.kcalBudget), false)
+/** A RemoteViews bar can't be recoloured below Android 12, so each colour is its own bar. */
+private fun RemoteViews.bindEnergyBar(today: NutritionToday) {
+    val status = goalStatus(today.kcal, today.kcalBudget.toDouble())
+    ENERGY_BARS.forEach { (barStatus, id) ->
+        setViewVisibility(id, if (barStatus == status) View.VISIBLE else View.GONE)
+    }
+    setProgressBar(ENERGY_BARS.getValue(status), PROGRESS_MAX, progress(today.kcal, today.kcalBudget), false)
+}
 
 /** The amount left and the tap target, which every nutrition widget has. */
 private fun RemoteViews.bindCommon(context: Context, today: NutritionToday, kj: Boolean) {
@@ -203,5 +217,10 @@ private fun energyWithUnit(context: Context, today: NutritionToday, kj: Boolean)
 private fun energyUnit(context: Context, kj: Boolean): String =
     context.getString(if (kj) R.string.unit_kj else R.string.unit_kcal)
 
+private val ENERGY_BARS = mapOf(
+    GoalStatus.UNDER to R.id.widget_energy_bar,
+    GoalStatus.NEAR to R.id.widget_energy_bar_near,
+    GoalStatus.OVER to R.id.widget_energy_bar_over,
+)
 private const val PROGRESS_MAX = 1000
 private const val MAX_IMAGE_LEVEL = 10_000
